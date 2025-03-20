@@ -17,7 +17,7 @@ public class Teamwork
         // Please list the member details alphabetically by surname 
         // i.e. the surname of member1 should come alphabetically 
         // before the surname of member 2...etc
-        details[0] = "team number";
+        details[0] = "CS27";
         
         details[1] = "surname of member1";
         details[2] = "first name of member1";
@@ -27,9 +27,9 @@ public class Teamwork
         details[5] = "first name of member2";
         details[6] = "SRN of member2";
 
-        details[7] = "surname of member3";
-        details[8] = "first name of member3";
-        details[9] = "SRN of member3";
+        details[7] = "Izevbigie Ebohon";
+        details[8] = "Wisdom";
+        details[9] = "22060826";
 
 
         details[10] = "surname of member4";
