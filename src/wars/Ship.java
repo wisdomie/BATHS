@@ -50,5 +50,7 @@ public abstract class Ship implements Serializable{
         return shipState;
     }
     
+    public abstract boolean canFightEncounter();
+    
     public abstract String toString();
 }
