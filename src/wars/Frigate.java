@@ -1,8 +1,15 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package wars;
-import java.io.Serializable;#
-import java.util.*;
 
-public class Frigate extends Ship {
+/**
+ *
+ * @author Shrey Patel
+ */
+
+abstract class Frigate extends Ship {
     private int cannons;
     private boolean hasPinnace; 
 
@@ -24,8 +31,6 @@ public class Frigate extends Ship {
         this.cannons = cannons;
     }
 
-    
-    
     
     @Override
     public String toString() {
