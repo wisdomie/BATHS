@@ -20,4 +20,9 @@ abstract class Sloop extends Ship{
     public boolean hasDoctor() {
         return hasDoctor;
     }
+    
+    @Override
+    public String toString() {
+        return "placeholder";
+    }
 }
