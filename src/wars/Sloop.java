@@ -23,6 +23,10 @@ abstract class Sloop extends Ship{
     
     @Override
     public String toString() {
-        return "placeholder";
+        return "Ship: " + name + 
+               "\nCaptain: " + captain + 
+               "\nBattle Skill: " + battleSkill +
+               "\nHas a Doctor: " + hasDoctor +
+               "\nState: " + shipState;
     }
 }
