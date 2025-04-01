@@ -8,6 +8,12 @@ package wars;
  *
  * @author dylanbates
  */
-public class Sloop {
+abstract class Sloop extends Ship{
+    private boolean hasDoctor;
     
+    public Sloop(String name, boolean hasDoctor, String captain, int battleSkill) {
+        super(name, captain, battleSkill);
+        
+        this.hasDoctor = hasDoctor;
+    } 
 }
