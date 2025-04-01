@@ -16,4 +16,8 @@ abstract class Sloop extends Ship{
         
         this.hasDoctor = hasDoctor;
     } 
+    
+    public boolean hasDoctor() {
+        return hasDoctor;
+    }
 }
