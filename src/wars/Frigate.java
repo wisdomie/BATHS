@@ -1,6 +1,4 @@
 package wars;
-import java.io.Serializable;#
-import java.util.*;
 
 public class Frigate extends Ship {
     private int cannons;
@@ -24,12 +22,15 @@ public class Frigate extends Ship {
         this.cannons = cannons;
     }
 
-    
-    
-    
     @Override
     public String toString() {
-        return "placeholder";
+        return "Frigate{" +
+                "name='" + getName() + '\'' +
+                ", cannons=" + cannons +
+                ", hasPinnace=" + hasPinnace +
+                ", captain='" + getCaptain() + '\'' +
+                ", battleSkill=" + getBattleSkill() +
+                '}';
     }
         
 }
