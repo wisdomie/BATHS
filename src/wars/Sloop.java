@@ -9,30 +9,43 @@ package wars;
  * @author dylanbates
  */
 public class Sloop extends Ship{
-    final private boolean hasDoctor;
+    private boolean hasDoctor;
     
-    public Sloop(String name, boolean hasDoctor, String captain, int battleSkill) {
+    public Sloop(String name, String captain, int battleSkill, int commissionFee, boolean hasDoctor) {
         super(name, captain, battleSkill);
-        
+        this.commissionFee = commissionFee;
         this.hasDoctor = hasDoctor;
     } 
     
+    public int getCommissionFee() {
+        return commissionFee;
+    }   
+
     public boolean hasDoctor() {
         return hasDoctor;
     }
 
+    public void setCommissionFee(int commissionFee) {
+        this.commissionFee = commissionFee;
+    }
+
     @Override
-    public boolean canFightEncounter(EncounterType encounter) {
-        return !(encounter == EncounterType.BLOCKADE && !hasDoctor);
+    public String canFightEncounter(EncounterType encounter) {
+        if(encounter == EncounterType.BLOCKADE){
+            return "Sloop " + name + " cant fight in a blockade";
+        }
+        else{
+            return "Sloop " + name + " can fight in encounter";
+        }
     }
     
     @Override
     public String toString() {
-        return "Sloop{" +
-                "name='" + getName() + '\'' +
-                ", hasDoctor=" + hasDoctor +
-                ", captain='" + getCaptain() + '\'' +
-                ", battleSkill=" + getBattleSkill() +
-                '}';
+        return "Ship: " + name + 
+               "\nCaptain: " + captain + 
+               "\nBattle Skill: " + battleSkill + 
+               "\nHas Doctor: " + hasDoctor + 
+               "\nState: " + shipState + 
+               "\nCommission Fee: " + commissionFee;
     }
 }

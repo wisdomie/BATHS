@@ -8,15 +8,14 @@ package wars;
  * @author reemabuabbas
  */
 public class ManOWar extends Ship{
-    final private int cannonDecks;
-    final private int marines;
-    final private int cannons;
+    private int cannonDecks;
+    private int marines;
 
-    public ManOWar (String name, String captain, int battleSkill, int cannonDecks, int marines, int cannons) {
+    public ManOWar (String name, String captain, int battleSkill, int cannonDecks, int marines) {
         super(name, captain, battleSkill);
         this.cannonDecks = cannonDecks;
         this.marines = marines;
-        this.cannons = cannons;
+        calculateCommissionFee();
     }
 
     public int getCannonDecks() {
@@ -27,22 +26,24 @@ public class ManOWar extends Ship{
         return marines;
 
     }
-
-    public int getCannons() {
-        return cannons;
-    }       
+  
 
     @Override
-    public boolean canFightEncounter(EncounterType encounter) {
-        return !(encounter == EncounterType.SKIRMISH);
+    public String canFightEncounter(EncounterType encounter) {
+        if(encounter == EncounterType.SKIRMISH){
+            return "ManOWar " + name + " can't fight in skirmish";
+        }
+        else{
+            return "ManOWar " + name + " can fight in encounter";
+        }
     }
 
     public void calculateCommissionFee() {
-        if (cannonDecks > 2) {
-            commissionFee = 300;
+        if (cannonDecks == 2) {
+            setCommissionFee(300);
         }
         else {
-            commissionFee = 500;
+            setCommissionFee(500);
         }
     }
 
@@ -53,8 +54,8 @@ public class ManOWar extends Ship{
                "\nBattle Skill: " + battleSkill + 
                "\nCannon Decks: " + cannonDecks + 
                "\nMarines: " + marines + 
-               "\nCannons: " + cannons + 
-               "\nState: " + shipState;
+               "\nState: " + shipState + 
+               "\nCommission Fee: " + commissionFee;
     }
 
 

@@ -11,13 +11,13 @@ package wars;
 
 class Frigate extends Ship {
     private int cannons;
-    final private boolean hasPinnace; 
+    private boolean hasPinnace; 
 
-    public Frigate(String name, int cannons, boolean hasPinnace, String captain, int battleSkill) {
+    public Frigate(String name, String captain, int battleSkill, int cannons, boolean hasPinnace) {
         super(name, captain, battleSkill);
         this.cannons = cannons;
         this.hasPinnace = hasPinnace;
-        setCommissionFee(cannons * 10);
+        calculateCommissionFee();
     }
 
     public int getCannons() {
@@ -32,20 +32,30 @@ class Frigate extends Ship {
         this.cannons = cannons;
     }
     
+
+    public void calculateCommissionFee() {
+        setCommissionFee(cannons * 10);
+    }
+
     @Override
-    public boolean canFightEncounter(EncounterType encounter) {
-        return !(encounter == EncounterType.BLOCKADE && !hasPinnace);
+    public String canFightEncounter(EncounterType encounter) {
+        if(encounter == EncounterType.BLOCKADE && !hasPinnace){
+            return "Frigate " + name + " can't fight in a blockade";
+        }
+        else{
+            return "Frigate " + name + " can fight in encounter";
+        }
     }
 
     @Override
     public String toString() {
-        return "Frigate{" +
-                "name='" + getName() + '\'' +
-                ", cannons=" + cannons +
-                ", hasPinnace=" + hasPinnace +
-                ", captain='" + getCaptain() + '\'' +
-                ", battleSkill=" + getBattleSkill() +
-                '}';
+        return "Ship: " + name + 
+               "\nCaptain: " + captain + 
+               "\nBattle Skill: " + battleSkill + 
+               "\nCannons: " + cannons + 
+               "\nHas Pinnace: " + hasPinnace + 
+               "\nState: " + shipState + 
+               "\nCommission Fee: " + commissionFee;
     }
         
 }
