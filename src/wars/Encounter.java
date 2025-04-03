@@ -44,4 +44,11 @@ public class Encounter {
         return prize;
     }
     
+    public String toString(){
+        return "Encounter: " + encounterNo + 
+        "\nType: " + encounterType + 
+        "\nLocation: " + loc + 
+        "\nBattle Skill: " + battleSkill + 
+        "\nPrize: " + prize;
+    }
 }
