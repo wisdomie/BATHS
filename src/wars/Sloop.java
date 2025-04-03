@@ -8,8 +8,8 @@ package wars;
  *
  * @author dylanbates
  */
-abstract class Sloop extends Ship{
-    private boolean hasDoctor;
+public class Sloop extends Ship{
+    final private boolean hasDoctor;
     
     public Sloop(String name, boolean hasDoctor, String captain, int battleSkill) {
         super(name, captain, battleSkill);
@@ -20,13 +20,19 @@ abstract class Sloop extends Ship{
     public boolean hasDoctor() {
         return hasDoctor;
     }
+
+    @Override
+    public boolean canFightEncounter(EncounterType encounter) {
+        return !(encounter == EncounterType.BLOCKADE && !hasDoctor);
+    }
     
     @Override
     public String toString() {
-        return "Ship: " + name + 
-               "\nCaptain: " + captain + 
-               "\nBattle Skill: " + battleSkill +
-               "\nHas a Doctor: " + hasDoctor +
-               "\nState: " + shipState;
+        return "Sloop{" +
+                "name='" + getName() + '\'' +
+                ", hasDoctor=" + hasDoctor +
+                ", captain='" + getCaptain() + '\'' +
+                ", battleSkill=" + getBattleSkill() +
+                '}';
     }
 }

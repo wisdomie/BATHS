@@ -3,17 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package wars;
-import java.util.*;
- 
-
 /**
  *
  * @author reemabuabbas
  */
-abstract class ManOWar extends Ship{
-    protected int cannonDecks;
-    protected int marines;
-    protected int cannons;
+public class ManOWar extends Ship{
+    final private int cannonDecks;
+    final private int marines;
+    final private int cannons;
 
     public ManOWar (String name, String captain, int battleSkill, int cannonDecks, int marines, int cannons) {
         super(name, captain, battleSkill);
@@ -35,13 +32,9 @@ abstract class ManOWar extends Ship{
         return cannons;
     }       
 
+    @Override
     public boolean canFightEncounter(EncounterType encounter) {
-        if (encounter == EncounterType.SKIRMISH) {
-            return false;
-        }
-        else {
-            return true;
-        }
+        return !(encounter == EncounterType.SKIRMISH);
     }
 
     public void calculateCommissionFee() {
@@ -53,6 +46,7 @@ abstract class ManOWar extends Ship{
         }
     }
 
+    @Override
     public String toString() {
         return "Ship: " + name + 
                "\nCaptain: " + captain + 

@@ -9,14 +9,15 @@ package wars;
  * @author Shrey Patel
  */
 
-abstract class Frigate extends Ship {
+class Frigate extends Ship {
     private int cannons;
-    private boolean hasPinnace; 
+    final private boolean hasPinnace; 
 
     public Frigate(String name, int cannons, boolean hasPinnace, String captain, int battleSkill) {
         super(name, captain, battleSkill);
         this.cannons = cannons;
         this.hasPinnace = hasPinnace;
+        setCommissionFee(cannons * 10);
     }
 
     public int getCannons() {
@@ -29,6 +30,11 @@ abstract class Frigate extends Ship {
 
     public void setCannons(int cannons) {
         this.cannons = cannons;
+    }
+    
+    @Override
+    public boolean canFightEncounter(EncounterType encounter) {
+        return !(encounter == EncounterType.BLOCKADE && !hasPinnace);
     }
 
     @Override
