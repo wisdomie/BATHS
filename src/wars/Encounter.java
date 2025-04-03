@@ -10,11 +10,11 @@ package wars;
  * @author ShreyPatel
  */
 public class Encounter {
-    final private int encounterNo;
-    final private EncounterType encounterType;
-    final private String loc;
-    final private int battleSkill;
-    final private int prize;
+    private int encounterNo;
+    private EncounterType encounterType;
+    private String loc;
+    private int battleSkill;
+    private int prize;
 
     public Encounter(int encounterNo, EncounterType encounterType, String loc, int battleSkill, int prize) {
         this.encounterNo = encounterNo;
