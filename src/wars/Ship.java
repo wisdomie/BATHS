@@ -4,7 +4,6 @@
  */
 
 package wars;
-import java.util.*;
 import java.io.Serializable;
 /**
  *
@@ -48,6 +47,10 @@ public abstract class Ship implements Serializable{
     
     public ShipState getShipState(){
         return shipState;
+    }
+
+    public void setShipState(ShipState state){
+        shipState = state;
     }
     
     public abstract boolean canFightEncounter(EncounterType encounter);
