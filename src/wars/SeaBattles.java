@@ -94,7 +94,11 @@ public class SeaBattles implements BATHS
      **/
     public String getReserveFleet()
     {   //assumes reserves is a Hashmap
-        return reserveFleet.values().toString();
+        StringBuilder allReserveFleet = new StringBuilder();
+        for (Ship ship : reserveFleet.values()) {
+            allReserveFleet.append(ship.toString()).append("\n");
+        }
+        return allReserveFleet.toString();
     }
     
     /**Returns a String representation of the ships in the admiral's squadron
