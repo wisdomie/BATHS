@@ -77,7 +77,7 @@ public class SeaBattles implements BATHS
      */
     public boolean isDefeated()
     {
-        return !(warChest <= 0 && getSquadron().equals("No ships"));
+        return warChest <= 0 && getSquadron().equals("No ships");
     }
     
     /** returns the amount of money in the War Chest
@@ -170,8 +170,6 @@ public class SeaBattles implements BATHS
         Ship ship = reserveFleet.get(nme);
         if (ship == null) {
             return "Not found";
-        } else if (!reserveFleet.containsKey(nme)) {
-            return "Not available";
         } else if (warChest < ship.getCommissionFee()) {
             return "Not enough money";
         } else {
@@ -276,16 +274,16 @@ public class SeaBattles implements BATHS
         // Frigate(cannons, hasPinnace)
         // ManOwar(cannonDecks, marines)
         // Sloop(commission fee, hasDoctor)
-       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
-       Ships.put("Sophie", new Frigate("Sophie", "Ben Baggins", 8, 16, true));
-       Ships.put("Endeavour", new ManOWar("Endeavour", "Col Cannon", 4, 2, 20));
-       Ships.put("Arrow", new Sloop("Arrow", "Dan Dare", 5, 150, true));
-       Ships.put("Belerophon", new ManOWar("Belerophon", "Ed Evans", 5, 3, 50));
-       Ships.put("Surprise", new Frigate("Surprise", "Fred Fox", 6, 10, false));
-       Ships.put("Jupiter", new Frigate("Jupiter", "Gil Gamage", 7, 20, false));
-       Ships.put("Paris", new Sloop("Paris", "Hal Henry", 5, 200, true));
-       Ships.put("Beast", new Sloop("Beast", "Ian Idle", 5, 400, false));
-       Ships.put("Athena", new Sloop("Athena", "John Jones", 5, 100, true));
+       reserveFleet.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       reserveFleet.put("Sophie", new Frigate("Sophie", "Ben Baggins", 8, 16, true));
+       reserveFleet.put("Endeavour", new ManOWar("Endeavour", "Col Cannon", 4, 2, 20));
+       reserveFleet.put("Arrow", new Sloop("Arrow", "Dan Dare", 5, 150, true));
+       reserveFleet.put("Belerophon", new ManOWar("Belerophon", "Ed Evans", 5, 3, 50));
+       reserveFleet.put("Surprise", new Frigate("Surprise", "Fred Fox", 6, 10, false));
+       reserveFleet.put("Jupiter", new Frigate("Jupiter", "Gil Gamage", 7, 20, false));
+       reserveFleet.put("Paris", new Sloop("Paris", "Hal Henry", 5, 200, true));
+       reserveFleet.put("Beast", new Sloop("Beast", "Ian Idle", 5, 400, false));
+       reserveFleet.put("Athena", new Sloop("Athena", "John Jones", 5, 100, true));
 
      }
      
@@ -326,7 +324,7 @@ public class SeaBattles implements BATHS
     {
         return squadron.get(nme);
     }
-    
+
 
     //*******************************************************************************
     //*******************************************************************************
