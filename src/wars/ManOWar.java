@@ -11,11 +11,13 @@ public class ManOWar extends Ship{
     private int cannonDecks;
     private int marines;
     private int commissionFee;
-
+    private String shipType;
+    
     public ManOWar (String name, String captain, int battleSkill, int cannonDecks, int marines) {
         super(name, captain, battleSkill);
         this.cannonDecks = cannonDecks;
         this.marines = marines;
+        shipType = "ManOWar";
         calculateCommissionFee();
     }
 
@@ -50,6 +52,7 @@ public class ManOWar extends Ship{
     @Override
     public String toString() {
         return "\nShip:" + name + 
+               ", Ship Type:" + shipType +
                ", Captain:" + captain + 
                ", Battle Skill:" + battleSkill + 
                ", Cannon Decks:" + cannonDecks + 

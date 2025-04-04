@@ -10,11 +10,13 @@ package wars;
  */
 public class Sloop extends Ship{
     private boolean hasDoctor;
-    
+    private String shipType;
+
     public Sloop(String name, String captain, int battleSkill, int commissionFee, boolean hasDoctor) {
         super(name, captain, battleSkill);
         this.commissionFee = commissionFee;
         this.hasDoctor = hasDoctor;
+        shipType = "Sloop";
     } 
     
     public int getCommissionFee() {
@@ -41,7 +43,8 @@ public class Sloop extends Ship{
     
     @Override
     public String toString() {
-        return "\nShip:" + name + 
+        return "\nShip:" + name +
+               ", Ship Type:" + shipType +
                ", Captain:" + captain + 
                ", Battle Skill:" + battleSkill + 
                ", Has Doctor:" + hasDoctor + 

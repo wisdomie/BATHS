@@ -12,11 +12,13 @@ package wars;
 class Frigate extends Ship {
     private int cannons;
     private boolean hasPinnace; 
+    private String shipType;
 
     public Frigate(String name, String captain, int battleSkill, int cannons, boolean hasPinnace) {
         super(name, captain, battleSkill);
         this.cannons = cannons;
         this.hasPinnace = hasPinnace;
+        shipType = "Frigate";
         calculateCommissionFee();
     }
 
@@ -50,6 +52,7 @@ class Frigate extends Ship {
     @Override
     public String toString() {
         return "\nShip:" + name + 
+               ", Ship Type:" + shipType +
                ", Captain:" + captain + 
                ", Battle Skill:" + battleSkill + 
                ", Cannons:" + cannons + 
