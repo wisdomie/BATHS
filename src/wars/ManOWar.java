@@ -42,10 +42,10 @@ public class ManOWar extends Ship{
 
     public void calculateCommissionFee() {
         if (cannonDecks == 2) {
-            commissionFee = 300;
+            setCommissionFee(300);
         }
         else {
-            commissionFee = 500;
+            setCommissionFee(500);
         }
     }
 

@@ -41,7 +41,10 @@ public class GameUI
             } 
             else if (choice == 4)
             {
-                //write your code here
+                System.out.println("Enter Ship name");
+                myIn.nextLine();
+                String ref = (myIn.nextLine()).trim();
+                System.out.println(myBattles.commissionShip(ref));
 
             }
             else if (choice == 5)

@@ -171,17 +171,28 @@ public class SeaBattles implements BATHS
      **/        
     public String commissionShip(String nme)
     {
+        //check if the ship exists at all
+        if (!ships.containsKey(nme)) {
+            return "Not found";
+        }
+        
+        // check if it's in the reserve fleet
         Ship ship = reserveFleet.get(nme);
         if (ship == null) {
-            return "Not found";
-        } else if (warChest < ship.getCommissionFee()) {
-            return "Not enough money";
-        } else {
-            warChest -= ship.getCommissionFee();
+            return "Not available";
+        }
+        
+        // check if we can afford it
+        double newWarChest = warChest;
+        if (newWarChest >= ship.getCommissionFee()) {
+            newWarChest = newWarChest - ship.getCommissionFee();
+            warChest = newWarChest;
             squadron.put(nme, ship);
-            ship.setShipState(ShipState.ACTIVE); // set ship state to active
-            reserveFleet.remove(nme); // remove ship from reserve fleet
+            reserveFleet.remove(nme);
+            ship.setShipState(ShipState.ACTIVE);
             return "Ship commissioned";
+        } else {
+            return "Not enough money";
         }
     }
         
@@ -202,8 +213,10 @@ public class SeaBattles implements BATHS
     public boolean decommissionShip(String nme)
     {
         Ship ship = reserveFleet.get(nme);
-        if (isInSquadron(nme) == true){
-            warChest += (ship.getCommissionFee() / 2);
+        double newWarChest = warChest;
+        if (isInSquadron(nme) == true)
+        {
+            newWarChest += (ship.getCommissionFee() / 2);
             reserveFleet.values().add(ship);
             squadron.remove(nme, ship);
             return true;
