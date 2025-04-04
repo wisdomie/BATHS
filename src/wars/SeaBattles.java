@@ -45,7 +45,7 @@ public class SeaBattles implements BATHS
         this.admiral = admir;
         this.warChest = 1000;
         setupShips();
-        // setupEncounters();
+        setupEncounters();
         // uncomment for testing Task 
         // readEncounters(filename);
     }
@@ -272,15 +272,20 @@ public class SeaBattles implements BATHS
     //*******************************************************************************
      private void setupShips()
      {
+        // (Key(name), boat type, name, captain, battle skill
+        // Frigate(cannons, hasPinnace)
+        // ManOwar(cannonDecks, marines)
+        // Sloop(commission fee, hasDoctor)
        Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
        Ships.put("Sophie", new Frigate("Sophie", "Ben Baggins", 8, 16, true));
-       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
-       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
-       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
-       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
-       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
-       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
-       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Endeavour", new ManOWar("Endeavour", "Col Cannon", 4, 2, 20));
+       Ships.put("Arrow", new Sloop("Arrow", "Dan Dare", 5, 150, true));
+       Ships.put("Belerophon", new ManOWar("Belerophon", "Ed Evans", 5, 3, 50));
+       Ships.put("Surprise", new Frigate("Surprise", "Fred Fox", 6, 10, false));
+       Ships.put("Jupiter", new Frigate("Jupiter", "Gil Gamage", 7, 20, false));
+       Ships.put("Paris", new Sloop("Paris", "Hal Henry", 5, 200, true));
+       Ships.put("Beast", new Sloop("Beast", "Ian Idle", 5, 400, false));
+       Ships.put("Athena", new Sloop("Athena", "John Jones", 5, 100, true));
 
      }
      
