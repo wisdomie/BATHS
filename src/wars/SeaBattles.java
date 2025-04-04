@@ -199,7 +199,16 @@ public class SeaBattles implements BATHS
      **/
     public boolean decommissionShip(String nme)
     {
-        return false;
+        Ship ship = reserveFleet.get(nme);
+        if (isInSquadron(nme) == true){
+            reserveFleet.values().add(ship);
+            squadron.remove(nme, ship);
+            return true;
+        }
+        else
+        {
+            return false;
+            }
     }
     
   
