@@ -173,8 +173,8 @@ public class SeaBattles implements BATHS
         } else if (warChest < ship.getCommissionFee()) {
             return "Not enough money";
         } else {
+            warChest -= ship.getCommissionFee();
             squadron.put(nme, ship);
-            ship.setCommissionFee(0); // set commission fee to 0 after commissioning
             ship.setShipState(ShipState.ACTIVE); // set ship state to active
             reserveFleet.remove(nme); // remove ship from reserve fleet
             return "Ship commissioned";
@@ -199,6 +199,7 @@ public class SeaBattles implements BATHS
     {
         Ship ship = reserveFleet.get(nme);
         if (isInSquadron(nme) == true){
+            warChest += (ship.getCommissionFee() / 2);
             reserveFleet.values().add(ship);
             squadron.remove(nme, ship);
             return true;
@@ -297,10 +298,10 @@ public class SeaBattles implements BATHS
        ships.put("Beast", new Sloop("Beast", "Ian Idle", 5, 400, false));
        ships.put("Athena", new Sloop("Athena", "John Jones", 5, 100, true));
 
-       setupReserveFleet();
+       addToReserveFleet();
      }
 
-    private void setupReserveFleet() {
+    private void addToReserveFleet() {
        for (String shipName : ships.keySet()) {
            Ship ship = ships.get(shipName);
            if (ship.getShipState() == ShipState.RESERVE) {
