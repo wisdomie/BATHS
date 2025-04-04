@@ -40,22 +40,22 @@ public class ManOWar extends Ship{
 
     public void calculateCommissionFee() {
         if (cannonDecks == 2) {
-            setCommissionFee(300);
+            commissionFee = 300;
         }
         else {
-            setCommissionFee(500);
+            commissionFee = 500;
         }
     }
 
     @Override
     public String toString() {
-        return "Ship: " + name + 
-               "\nCaptain: " + captain + 
-               "\nBattle Skill: " + battleSkill + 
-               "\nCannon Decks: " + cannonDecks + 
-               "\nMarines: " + marines + 
-               "\nState: " + shipState + 
-               "\nCommission Fee: " + commissionFee;
+        return "\nShip:" + name + 
+               ", Captain:" + captain + 
+               ", Battle Skill:" + battleSkill + 
+               ", Cannon Decks:" + cannonDecks + 
+               ", Marines:" + marines + 
+               ", State:" + shipState + 
+               ", Commission Fee:" + commissionFee;
     }
 
 

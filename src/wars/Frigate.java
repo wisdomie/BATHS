@@ -49,13 +49,13 @@ class Frigate extends Ship {
 
     @Override
     public String toString() {
-        return "Ship: " + name + 
-               "\nCaptain: " + captain + 
-               "\nBattle Skill: " + battleSkill + 
-               "\nCannons: " + cannons + 
-               "\nHas Pinnace: " + hasPinnace + 
-               "\nState: " + shipState + 
-               "\nCommission Fee: " + commissionFee;
+        return "\nShip:" + name + 
+               ", Captain:" + captain + 
+               ", Battle Skill:" + battleSkill + 
+               ", Cannons:" + cannons + 
+               ", Has Pinnace:" + hasPinnace + 
+               ", State:" + shipState + 
+               ", Commission Fee:" + commissionFee;
     }
         
 }

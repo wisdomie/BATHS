@@ -16,7 +16,7 @@ public class SeaBattles implements BATHS
     private HashMap<Integer, Encounter> encounters = new HashMap<>();
     private HashMap<String, Ship> reserveFleet = new HashMap<>();
     private HashMap<String, Ship> squadron = new HashMap<>();
-    private HashMap<String, Ship> Ships = new HashMap<>();
+    private HashMap<String, Ship> ships = new HashMap<>();
     public SeaBattles() {
     }
     private String admiral;
@@ -283,18 +283,28 @@ public class SeaBattles implements BATHS
         // Frigate(cannons, hasPinnace)
         // ManOwar(cannonDecks, marines)
         // Sloop(commission fee, hasDoctor)
-       reserveFleet.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
-       reserveFleet.put("Sophie", new Frigate("Sophie", "Ben Baggins", 8, 16, true));
-       reserveFleet.put("Endeavour", new ManOWar("Endeavour", "Col Cannon", 4, 2, 20));
-       reserveFleet.put("Arrow", new Sloop("Arrow", "Dan Dare", 5, 150, true));
-       reserveFleet.put("Belerophon", new ManOWar("Belerophon", "Ed Evans", 5, 3, 50));
-       reserveFleet.put("Surprise", new Frigate("Surprise", "Fred Fox", 6, 10, false));
-       reserveFleet.put("Jupiter", new Frigate("Jupiter", "Gil Gamage", 7, 20, false));
-       reserveFleet.put("Paris", new Sloop("Paris", "Hal Henry", 5, 200, true));
-       reserveFleet.put("Beast", new Sloop("Beast", "Ian Idle", 5, 400, false));
-       reserveFleet.put("Athena", new Sloop("Athena", "John Jones", 5, 100, true));
+       ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       ships.put("Sophie", new Frigate("Sophie", "Ben Baggins", 8, 16, true));
+       ships.put("Endeavour", new ManOWar("Endeavour", "Col Cannon", 4, 2, 20));
+       ships.put("Arrow", new Sloop("Arrow", "Dan Dare", 5, 150, true));
+       ships.put("Belerophon", new ManOWar("Belerophon", "Ed Evans", 5, 3, 50));
+       ships.put("Surprise", new Frigate("Surprise", "Fred Fox", 6, 10, false));
+       ships.put("Jupiter", new Frigate("Jupiter", "Gil Gamage", 7, 20, false));
+       ships.put("Paris", new Sloop("Paris", "Hal Henry", 5, 200, true));
+       ships.put("Beast", new Sloop("Beast", "Ian Idle", 5, 400, false));
+       ships.put("Athena", new Sloop("Athena", "John Jones", 5, 100, true));
 
+       setupReserveFleet();
      }
+
+    private void setupReserveFleet() {
+       for (String shipName : ships.keySet()) {
+           Ship ship = ships.get(shipName);
+           if (ship.getShipState() == ShipState.RESERVE) {
+               reserveFleet.put(shipName, ship);
+           }
+       }
+    }
      
     private void setupEncounters()
     {

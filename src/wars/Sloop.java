@@ -41,11 +41,11 @@ public class Sloop extends Ship{
     
     @Override
     public String toString() {
-        return "Ship: " + name + 
-               "\nCaptain: " + captain + 
-               "\nBattle Skill: " + battleSkill + 
-               "\nHas Doctor: " + hasDoctor + 
-               "\nState: " + shipState + 
-               "\nCommission Fee: " + commissionFee;
+        return "\nShip:" + name + 
+               ", Captain:" + captain + 
+               ", Battle Skill:" + battleSkill + 
+               ", Has Doctor:" + hasDoctor + 
+               ", State:" + shipState + 
+               ", Commission Fee:" + commissionFee;
     }
 }
