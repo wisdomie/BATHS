@@ -1,7 +1,7 @@
 package wars;
 
-import java.util.*;
 import java.io.*;
+import java.util.*;
 /**
  * This class implements the behaviour expected from the BATHS
  system as required for 5COM2007 Cwk1B BATHS - Feb 2025
@@ -13,7 +13,12 @@ import java.io.*;
 public class SeaBattles implements BATHS 
 {
     // may have one HashMap and select on stat
-
+    private HashMap<Integer, Encounter> encounters = new HashMap<>();
+    private HashMap<String, Ship> reserveFleet = new HashMap<>();
+    private HashMap<String, Ship> squadron = new HashMap<>();
+    private HashMap<String, Ship> Ships = new HashMap<>();
+    public SeaBattles() {
+    }
     private String admiral;
     private double warChest;
 
@@ -22,12 +27,12 @@ public class SeaBattles implements BATHS
     /** Constructor requires the name of the admiral
      * @param adm the name of the admiral
      */  
-    public SeaBattles(String adm)
+    public SeaBattles(String adm) //new game
     {
-      
-        
-       setupShips();
-       setupEncounters();
+        this.admiral = adm;
+        this.warChest = 1000;
+        setupShips();
+        setupEncounters();
     }
     
     /** Constructor requires the name of the admiral and the
@@ -35,14 +40,14 @@ public class SeaBattles implements BATHS
      * @param admir the name of the admiral
      * @param filename name of file storing encounters
      */  
-    public SeaBattles(String admir, String filename)  //Task 3
+    public SeaBattles(String admir, String filename)  //Task 3 resume game
     {
-      
-        
-       setupShips();
-       // setupEncounters();
-       // uncomment for testing Task 
-       // readEncounters(filename);
+        this.admiral = admir;
+        this.warChest = 1000;
+        setupShips();
+        // setupEncounters();
+        // uncomment for testing Task 
+        // readEncounters(filename);
     }
     
     
@@ -55,8 +60,13 @@ public class SeaBattles implements BATHS
      **/
     public String toString()
     {
-        
-        return "null";
+        return "Admiral: " + admiral + "\n" +
+                "War Chest: " + warChest + "\n" +
+                "Defeated: " + isDefeated() + "\n" +
+                "Squadron: " + getSquadron() + "\n" +
+                "Reserve Fleet: " + getReserveFleet() + "\n" +
+                "Sunk Ships: " + getSunkShips() + "\n" +
+                "All Ships: " + getAllShips() + "\n";
     }
     
     
@@ -67,7 +77,7 @@ public class SeaBattles implements BATHS
      */
     public boolean isDefeated()
     {
-        return false;
+        return !(warChest <= 0 && getSquadron().equals("No ships"));
     }
     
     /** returns the amount of money in the War Chest
@@ -75,7 +85,7 @@ public class SeaBattles implements BATHS
      */
     public double getWarChest()
     {
-        return 0;
+        return warChest;
     }
     
     
@@ -84,8 +94,7 @@ public class SeaBattles implements BATHS
      **/
     public String getReserveFleet()
     {   //assumes reserves is a Hashmap
-       
-        return "No ships";
+        return reserveFleet.values().toString();
     }
     
     /**Returns a String representation of the ships in the admiral's squadron
@@ -94,9 +103,12 @@ public class SeaBattles implements BATHS
      **/
     public String getSquadron()
     {
-   
-        
-        return "No ships";
+        //assumes squadron is a Hashmap
+        if (squadron.isEmpty()) {
+            return "No ships commissioned";
+        } else {
+            return squadron.values().toString();
+        }
     }
     
     /**Returns a String representation of the ships sunk (or "no ships sunk yet")
@@ -104,8 +116,14 @@ public class SeaBattles implements BATHS
      **/
     public String getSunkShips()
     {
-       
-        return "No ships";
+       // outputs string of all ships with sunk enum
+        StringBuilder sunkShips = new StringBuilder();
+        for (Ship ship : reserveFleet.values()) {
+            if (ship.getShipState() == ShipState.SUNK) {
+                sunkShips.append(ship.toString()).append("\n");
+            }
+        }
+        return sunkShips.length() > 0 ? sunkShips.toString() : "No ships sunk yet";
     }
     
     /**Returns a String representation of the all ships in the game
@@ -114,9 +132,14 @@ public class SeaBattles implements BATHS
      **/
     public String getAllShips()
     {
-  
-        
-        return "No ships";
+        StringBuilder allShips = new StringBuilder();
+        for (Ship ship : reserveFleet.values()) {
+            allShips.append(ship.toString()).append("\n");
+        }
+        for (Ship ship : squadron.values()) {
+            allShips.append(ship.toString()).append("\n");
+        }
+        return allShips.toString();
     }
     
     
@@ -125,10 +148,12 @@ public class SeaBattles implements BATHS
      **/
     public String getShipDetails(String nme)
     {
- 
-        
-        
-        return "\nNo such ship";
+        Ship ship = reserveFleet.get(nme);
+        if (ship != null) {
+            return ship.toString();
+        } else {
+            return "Ship not found";
+        }
     }     
  
     // ***************** Fleet Ships ************************   
@@ -142,8 +167,20 @@ public class SeaBattles implements BATHS
      **/        
     public String commissionShip(String nme)
     {
-        
-        return "- Ship not found";
+        Ship ship = reserveFleet.get(nme);
+        if (ship == null) {
+            return "Not found";
+        } else if (!reserveFleet.containsKey(nme)) {
+            return "Not available";
+        } else if (warChest < ship.getCommissionFee()) {
+            return "Not enough money";
+        } else {
+            squadron.put(nme, ship);
+            ship.setCommissionFee(0); // set commission fee to 0 after commissioning
+            ship.setShipState(ShipState.ACTIVE); // set ship state to active
+            reserveFleet.remove(nme); // remove ship from reserve fleet
+            return "Ship commissioned";
+        }
     }
         
     /** Returns true if the ship with the name is in the admiral's squadron, false otherwise.
@@ -152,7 +189,7 @@ public class SeaBattles implements BATHS
      **/
     public boolean isInSquadron(String nme)
     {
-        return false;
+        return squadron.containsKey(nme);
     }
     
     /** Decommissions a ship from the squadron to the reserve fleet (if they are in the squadron)
@@ -235,7 +272,15 @@ public class SeaBattles implements BATHS
     //*******************************************************************************
      private void setupShips()
      {
-       
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Sophie", new Frigate("Sophie", "Ben Baggins", 8, 16, true));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
 
      }
      
@@ -259,9 +304,22 @@ public class SeaBattles implements BATHS
      */
     public void readEncounters(String filename)
     { 
-      
-        
-        
+        try {
+            File file = new File(filename);
+            Scanner scanner = new Scanner(file);
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                String[] parts = line.split(" ");
+                int encounterNo = Integer.parseInt(parts[0]);
+                EncounterType encounterType = EncounterType.valueOf(parts[1]);
+                String loc = parts[2];
+                int battleSkill = Integer.parseInt(parts[3]);
+                int prize = Integer.parseInt(parts[4]);
+                Encounter encounter = new Encounter(encounterNo, encounterType, loc, battleSkill, prize);
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found");
+        }
     }   
  
     
@@ -271,7 +329,11 @@ public class SeaBattles implements BATHS
      */
     public void saveGame(String fname)
     {   // uses object serialisation 
-           
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fname))) {
+            oos.writeObject(this);
+        } catch (IOException e) {
+            System.out.println("Error saving game: " + e.getMessage());
+        }
     }
     
     /** reads all information about the game from the specified file 
@@ -281,8 +343,13 @@ public class SeaBattles implements BATHS
      */
     public SeaBattles loadGame(String fname)
     {   // uses object serialisation 
-       
-        return null;
+        SeaBattles game = null;
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fname))) {
+            game = (SeaBattles) ois.readObject();
+        } catch (IOException | ClassNotFoundException e) { // if file not found or class not found
+            return null; 
+        }
+        return game;
     } 
     
  

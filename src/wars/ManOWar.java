@@ -25,8 +25,7 @@ public class ManOWar extends Ship{
     public int getNoMarines() {
         return marines;
 
-    }
-  
+    }     
 
     @Override
     public String canFightEncounter(EncounterType encounter) {
