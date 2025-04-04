@@ -16,6 +16,9 @@ public class SeaBattles implements BATHS
     private HashMap<Integer, Encounter> encounters = new HashMap<>();
     private HashMap<String, Ship> reserveFleet = new HashMap<>();
     private HashMap<String, Ship> squadron = new HashMap<>();
+    private HashMap<String, Ship> Ships = new HashMap<>();
+    public SeaBattles() {
+    }
     private String admiral;
     private double warChest;
 
@@ -269,7 +272,15 @@ public class SeaBattles implements BATHS
     //*******************************************************************************
      private void setupShips()
      {
-       
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Sophie", new Frigate("Sophie", "Ben Baggins", 8, 16, true));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
+       Ships.put("Victory", new ManOWar("Victory", "Alan Aikin", 3, 3, 30));
 
      }
      

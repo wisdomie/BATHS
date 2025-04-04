@@ -10,13 +10,11 @@ package wars;
 public class ManOWar extends Ship{
     final private int cannonDecks;
     final private int marines;
-    final private int cannons;
 
-    public ManOWar (String name, String captain, int battleSkill, int cannonDecks, int marines, int cannons) {
+    public ManOWar (String name, String captain, int battleSkill, int cannonDecks, int marines) {
         super(name, captain, battleSkill);
         this.cannonDecks = cannonDecks;
         this.marines = marines;
-        this.cannons = cannons;
     }
 
     public int getCannonDecks() {
@@ -26,11 +24,7 @@ public class ManOWar extends Ship{
     public int getNoMarines() {
         return marines;
 
-    }
-
-    public int getCannons() {
-        return cannons;
-    }       
+    }     
 
     @Override
     public boolean canFightEncounter(EncounterType encounter) {
@@ -53,7 +47,6 @@ public class ManOWar extends Ship{
                "\nBattle Skill: " + battleSkill + 
                "\nCannon Decks: " + cannonDecks + 
                "\nMarines: " + marines + 
-               "\nCannons: " + cannons + 
                "\nState: " + shipState;
     }
 
