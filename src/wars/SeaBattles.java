@@ -215,7 +215,10 @@ public class SeaBattles implements BATHS
      */
     public void restoreShip(String ref)
     {
-  
+        Ship ship = squadron.get(ref);
+          if (isInSquadron(ref) == true) {
+              ship.setShipState(ShipState.ACTIVE);
+          }
         
     }
     
@@ -226,7 +229,7 @@ public class SeaBattles implements BATHS
      **/
      public boolean isEncounter(int num)
      {
-         return false;
+         return encounters.containsKey(num);
      }
      
      
