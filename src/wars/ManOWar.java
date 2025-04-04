@@ -31,12 +31,12 @@ public class ManOWar extends Ship{
     }     
 
     @Override
-    public String canFightEncounter(EncounterType encounter) {
+    public boolean canFightEncounter(EncounterType encounter) {
         if(encounter == EncounterType.SKIRMISH){
-            return "ManOWar " + name + " can't fight in skirmish";
+             return false;
         }
         else{
-            return "ManOWar " + name + " can fight in encounter";
+            return true;
         }
     }
 

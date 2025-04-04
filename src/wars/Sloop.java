@@ -32,12 +32,12 @@ public class Sloop extends Ship{
     }
 
     @Override
-    public String canFightEncounter(EncounterType encounter) {
+    public boolean canFightEncounter(EncounterType encounter) {
         if(encounter == EncounterType.BLOCKADE){
-            return "Sloop " + name + " cant fight in a blockade";
+            return false;
         }
         else{
-            return "Sloop " + name + " can fight in encounter";
+            return true;
         }
     }
     

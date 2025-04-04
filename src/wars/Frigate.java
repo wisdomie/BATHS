@@ -40,12 +40,12 @@ class Frigate extends Ship {
     }
 
     @Override
-    public String canFightEncounter(EncounterType encounter) {
+    public boolean canFightEncounter(EncounterType encounter) {
         if(encounter == EncounterType.BLOCKADE && !hasPinnace){
-            return "Frigate " + name + " can't fight in a blockade";
+            return false;
         }
         else{
-            return "Frigate " + name + " can fight in encounter";
+            return true;
         }
     }
 

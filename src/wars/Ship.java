@@ -53,6 +53,6 @@ public abstract class Ship implements Serializable{
         shipState = state;
     }
     
-    public abstract String canFightEncounter(EncounterType encounter);
+    public abstract boolean canFightEncounter(EncounterType encounter);
     public abstract String toString();
 }
