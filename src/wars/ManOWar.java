@@ -10,7 +10,6 @@ package wars;
 public class ManOWar extends Ship{
     private int cannonDecks;
     private int marines;
-    private int commissionFee;
     private String shipType;
     
     public ManOWar (String name, String captain, int battleSkill, int cannonDecks, int marines) {
