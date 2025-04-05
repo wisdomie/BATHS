@@ -27,8 +27,15 @@ public class GameGUI
     private JButton viewState = new JButton("View State");
     private JButton fight = new JButton("Fight");
     
+    
     public GameGUI()
     {
+        for (String shipName: gp.getReserveFleet().split("\n")){
+            if (!shipName.trim().isEmpty()){
+                gp.commissionShip(shipName.trim());
+            }
+        }
+        
         makeFrame();
         makeMenuBar(myFrame);
     }
@@ -78,6 +85,9 @@ public class GameGUI
                         String result = gp.fightEncounter(encounterNumber);
                         listing.setText(result);
                         listing.setVisible(true);
+                        if (gp.isDefeated()){
+                            JOptionPane.showMessageDialog(myFrame, "defeated");
+                        }
                     }
                     catch(NumberFormatException ex)
                     {
@@ -148,6 +158,7 @@ public class GameGUI
     {
         public void actionPerformed(ActionEvent e) 
         { 
+            /*
             String result = "";
             String inputValue = JOptionPane.showInputDialog("Enter Ship name: ");
             
@@ -161,7 +172,23 @@ public class GameGUI
             {
                 result = inputValue + " not in fleet";
             }
-            JOptionPane.showMessageDialog(myFrame,result);    
+            JOptionPane.showMessageDialog(myFrame,result);  
+            */
+            
+            String inputValue = JOptionPane.showInputDialog("Enter ship name: ");
+            String result;
+            
+            if (gp.isInSquadron(inputValue.trim())){
+                result = inputValue + " is already commissioned";
+            }
+            else if (gp.getReserveFleet().contains(inputValue.trim())){
+                gp.commissionShip(inputValue.trim());
+                result = inputValue + " has been commissioned";
+            }
+            else {
+                result = inputValue + " not found in reserve fleet";
+            }
+            JOptionPane.showMessageDialog(myFrame,result);
         }
     }
     
@@ -231,7 +258,7 @@ public class GameGUI
     public static void main(String[] args)
     {
         GameGUI xxx = new GameGUI();
-        xxx.makeFrame();
+        //xxx.makeFrame();
     }
 }
    
