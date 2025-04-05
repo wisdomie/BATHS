@@ -504,5 +504,3 @@ public class SeaBattles implements BATHS
  
 }
 
-
-

@@ -35,36 +35,44 @@ public class GameUI
             {
                 System.out.println("Enter Ship name");
                 myIn.nextLine();
-                String ref = (myIn.nextLine()).trim();
+                String ref = (myIn.nextLine());
                 System.out.println(myBattles.getShipDetails(ref));
             } 
             else if (choice == 4)
             {
                 System.out.println("Enter Ship name");
                 myIn.nextLine();
-                String ref = (myIn.nextLine()).trim();
+                String ref = (myIn.nextLine());
                 System.out.println(myBattles.commissionShip(ref));
 
             }
             else if (choice == 5)
             {
-       	       //write your code here
-       
-                  
+                System.out.println("Available Encounters:");
+                System.out.println(myBattles.getAllEncounters());
+                System.out.println("Enter encounter number to fight:");
+                int encNo = myIn.nextInt();
+                myIn.nextLine(); // consume newline
+                System.out.println(myBattles.fightEncounter(encNo));
             }
             else if (choice ==6)
             {
-	        //write your code here
-
-
+                System.out.println("Enter ship name to restore:");
+                myIn.nextLine(); // consume newline
+                String shipName = myIn.nextLine();
+                myBattles.restoreShip(shipName);
+                System.out.println("Ship " + shipName + " has been restored to active state");
             }
             else if (choice == 7)
+
             { // decommission ship
                 //write your code here
                 System.out.println("Enter Ship name");
                 myIn.nextLine();
                 String ref = (myIn.nextLine()).trim();
                 System.out.println(myBattles.decommissionShip(ref));
+
+
 
             }
             else if (choice==8)
