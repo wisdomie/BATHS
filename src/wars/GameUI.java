@@ -36,34 +36,57 @@ public class GameUI
             {
                 System.out.println("Enter Ship name");
                 myIn.nextLine();
-                String ref = (myIn.nextLine()).trim();
+                String ref = (myIn.nextLine());
                 System.out.println(myBattles.getShipDetails(ref));
             } 
             else if (choice == 4)
             {
                 System.out.println("Enter Ship name");
                 myIn.nextLine();
-                String ref = (myIn.nextLine()).trim();
+                String ref = (myIn.nextLine());
                 System.out.println(myBattles.commissionShip(ref));
 
             }
             else if (choice == 5)
             {
-       	       //write your code here
-       
-                  
+                System.out.println("Available Encounters:");
+                System.out.println(myBattles.getAllEncounters());
+                System.out.println("Enter encounter number to fight:");
+                int encNo = myIn.nextInt();
+                myIn.nextLine(); // consume newline
+                System.out.println(myBattles.fightEncounter(encNo));
             }
             else if (choice ==6)
             {
-	        //write your code here
-
-
+                System.out.println("Enter ship name to restore:");
+                myIn.nextLine(); // consume newline
+                String shipName = myIn.nextLine();
+                myBattles.restoreShip(shipName);
+                System.out.println("Ship " + shipName + " has been restored to active state");
             }
             else if (choice == 7)
             {
-                //write your code here
-
-
+                System.out.println("Enter ship name to decommission:");
+                myIn.nextLine(); // consume newline
+                String shipName = myIn.nextLine();
+                
+                // Check if ship exists in squadron
+                if (!myBattles.isInSquadron(shipName)) {
+                    System.out.println("Ship not found in squadron");
+                    continue;
+                }
+                
+                // Get ship details to check its state
+                String shipDetails = myBattles.getShipDetails(shipName);
+                if (shipDetails.contains("State:SUNK")) {
+                    System.out.println("Cannot decommission a sunk ship");
+                    continue;
+                }
+                
+                // Try to decommission
+                if (myBattles.decommissionShip(shipName)) {
+                    System.out.println("Ship successfully decommissioned");
+                }
             }
             else if (choice==8)
             {

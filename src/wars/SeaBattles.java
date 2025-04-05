@@ -60,9 +60,17 @@ public class SeaBattles implements BATHS
      **/
     public String toString()
     {
+        String okDef;
+        if (isDefeated())
+        {
+            okDef = "Defeated";}
+        else
+        {
+            okDef = "Is OK";}
+
         return "Admiral: " + admiral + "\n" +
                 "War Chest: " + warChest + "\n" +
-                "Defeated: " + isDefeated() + "\n" +
+                "Ok/Deafeated: " + okDef + "\n" +
                 "Squadron: " + getSquadron() + "\n" +
                 "Reserve Fleet: " + getReserveFleet() + "\n" +
                 "Sunk Ships: " + getSunkShips() + "\n" +
@@ -79,6 +87,7 @@ public class SeaBattles implements BATHS
     {
         return warChest <= 0 && getSquadron().equals("No ships");
     }
+
     
     /** returns the amount of money in the War Chest
      * @returns the amount of money in the War Chest
@@ -107,11 +116,14 @@ public class SeaBattles implements BATHS
      **/
     public String getSquadron()
     {
-        //assumes squadron is a Hashmap
         if (squadron.isEmpty()) {
             return "No ships commissioned";
         } else {
-            return squadron.values().toString();
+            StringBuilder squadronString = new StringBuilder();
+            for (Ship ship : squadron.values()) {
+                squadronString.append(ship.toString()).append("\n");
+            }
+            return squadronString.toString();
         }
     }
     
@@ -120,9 +132,9 @@ public class SeaBattles implements BATHS
      **/
     public String getSunkShips()
     {
-       // outputs string of all ships with sunk enum
         StringBuilder sunkShips = new StringBuilder();
-        for (Ship ship : reserveFleet.values()) {
+        // Check all ships in the game
+        for (Ship ship : ships.values()) {
             if (ship.getShipState() == ShipState.SUNK) {
                 sunkShips.append(ship.toString()).append("\n");
             }
@@ -212,19 +224,18 @@ public class SeaBattles implements BATHS
      **/
     public boolean decommissionShip(String nme)
     {
-        Ship ship = reserveFleet.get(nme);
-        double newWarChest = warChest;
-        if (isInSquadron(nme) == true)
-        {
-            newWarChest += (ship.getCommissionFee() / 2);
-            reserveFleet.values().add(ship);
-            squadron.remove(nme, ship);
-            return true;
-        }
-        else
-        {
+        if (!isInSquadron(nme)) {
             return false;
-            }
+        }
+        
+        Ship ship = squadron.get(nme);
+        double newWarChest = warChest;
+        newWarChest += (ship.getCommissionFee() / 2);
+        warChest = newWarChest;
+        reserveFleet.put(nme, ship);
+        squadron.remove(nme);
+        ship.setShipState(ShipState.RESERVE);
+        return true;
     }
     
   
@@ -234,10 +245,9 @@ public class SeaBattles implements BATHS
     public void restoreShip(String ref)
     {
         Ship ship = squadron.get(ref);
-          if (isInSquadron(ref) == true) {
-              ship.setShipState(ShipState.ACTIVE);
-          }
-        
+        if (ship != null && ship.getShipState() != ShipState.SUNK) {
+            ship.setShipState(ShipState.ACTIVE);
+        }
     }
     
 //**********************Encounters************************* 
@@ -274,27 +284,38 @@ public class SeaBattles implements BATHS
             return "No such encounter";
         }
         int ebattleskill = encounter.getBattleSkill();
-        for (Ship ship : squadron.values()) { // iterate through squadron
+        
+        // First check if any ship can fight this encounter type
+        boolean canAnyShipFight = false;
+        for (Ship ship : squadron.values()) {
             if (ship.canFightEncounter(encounter.getEncounterType())) {
+                canAnyShipFight = true;
                 if (ship.getBattleSkill() >= ebattleskill) {
                     handleEncounter(ship, encounter, 0);
-                    return "Encounter won by " + ship.getName() + ". War Chest: " + warChest; }
-                }         
+                    return "Encounter won by " + ship.getName() + ". War Chest: " + warChest;
+                }
+            }
         }
+        
+        if (!canAnyShipFight) {
+            handleEncounter(null, encounter, 1);
+            return "Encounter lost as no suitable ship available. War Chest: " + warChest;
+        }
+        
         if (warChest < getCheapestReserveShip()) {
             handleEncounter(null, encounter, 3);
-            return "You have been defeated. War Chest: " + warChest;
+            return "Encounter lost as no suitable ship available. War Chest: " + warChest;
         }
+        
         Ship highestBattleSkillShip = getHighestBattleSkillShip();
-        if (highestBattleSkillShip.getBattleSkill() < ebattleskill) {
+        if (highestBattleSkillShip == null || highestBattleSkillShip.getBattleSkill() < ebattleskill) {
             handleEncounter(highestBattleSkillShip, encounter, 2);
-            return "Encounter lost on battle skill and " + highestBattleSkillShip.getName() + " sunk. War Chest: " + warChest;
+            return "Encounter lost on battle skill. War Chest: " + warChest;
         }
         else {
             handleEncounter(null, encounter, 1);
-            return "Encounter lost as no ship available. War Chest: " + warChest;
+            return "Encounter is lost and you lose your job. War Chest: " + warChest;
         }
-
     }
 
     public void handleEncounter(Ship ship, Encounter encounter, int result) {
@@ -309,6 +330,7 @@ public class SeaBattles implements BATHS
             case 2:
                 warChest -= encounter.getPrize();
                 ship.setShipState(ShipState.SUNK);
+                squadron.remove(ship.getName());
                 break;
             case 3:
                 warChest -= encounter.getPrize();
@@ -358,6 +380,7 @@ public class SeaBattles implements BATHS
 
        addToReserveFleet();
      }
+
 
     private void addToReserveFleet() {
        for (String shipName : ships.keySet()) {
