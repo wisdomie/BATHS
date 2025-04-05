@@ -23,7 +23,9 @@ public class GameGUI
     private JButton clearBtn = new JButton("Clear");
     private JButton quitBtn = new JButton("Quit");
     private JPanel eastPanel = new JPanel();
-
+    private JButton View = new JButton("Quit");
+    private JButton viewState = new JButton("View State");
+    private JButton fight = new JButton("Fight");
     
     public GameGUI()
     {
@@ -44,15 +46,55 @@ public class GameGUI
         // set panel layout and add components
         eastPanel.setLayout(new GridLayout(4,1));
 
-        eastPanel.add(clearBtn);
+        
         clearBtn.addActionListener(new ClearHandler());
         eastPanel.add(quitBtn);
-
+        eastPanel.add(clearBtn);
+        eastPanel.add(viewState);
+        eastPanel.add(fight);
+        
         clearBtn.setVisible(true);
         quitBtn.setVisible(true);
-        // building is done - arrange the components and show        
+        viewState.setVisible(true);
+        fight.setVisible(true);
+      
+        //viewState
+        viewState.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e)
+            {
+                listing.setText(gp.toString());
+                listing.setVisible(true);
+            }}
+        );
+        
+        //fight
+        fight.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e)
+            {
+                String input = JOptionPane.showInputDialog(myFrame, "Enter encounter number: ");
+                if (input != null && !input.trim().isEmpty()){
+                    try{
+                        int encounterNumber = Integer.parseInt(input.trim());
+                        String result = gp.fightEncounter(encounterNumber);
+                        listing.setText(result);
+                        listing.setVisible(true);
+                    }
+                    catch(NumberFormatException ex)
+                    {
+                        JOptionPane.showMessageDialog(myFrame, "Enter valid encunter number");
+                    }
+            }
+                else
+                    JOptionPane.showMessageDialog(myFrame, "Encounter unavailable");
+            }
+        });
+        
+        // building is done - arrange the components and show       
+        
         myFrame.pack();
         myFrame.setVisible(true);
+        
+        
     }
     
     /**
@@ -75,11 +117,53 @@ public class GameGUI
         decommission.addActionListener(new DecommissionHandler());
         fileMenu.add(decommission);
         
- 
+        JMenuItem commission = new JMenuItem("Commission Ship");
+        commission.addActionListener(new CommissionHandler());
+        fileMenu.add(commission);
+        
+        JMenuItem listSquadron = new JMenuItem("List Squadron");
+        listSquadron.addActionListener(new ListSquadronHandler());
+        fileMenu.add(listSquadron);
+        
+        JMenuItem viewShip = new JMenuItem("View Ship");
+        viewShip.addActionListener(new ViewShipHandler());
+        fileMenu.add(viewShip);
         
     }
 
+    private class ViewShipHandler implements ActionListener
+    {
+        public void actionPerformed(ActionEvent e) 
+        {
+            String result;
+            String inputValue = JOptionPane.showInputDialog("Enter Ship name: ");
+            
+            result = gp.getShipDetails(inputValue);
+            
+            JOptionPane.showMessageDialog(myFrame, result);
+        }
+    }
 
+    private class CommissionHandler implements ActionListener
+    {
+        public void actionPerformed(ActionEvent e) 
+        { 
+            String result = "";
+            String inputValue = JOptionPane.showInputDialog("Enter Ship name: ");
+            
+            
+            if(gp.isInSquadron(inputValue)) 
+            {
+                gp.commissionShip(inputValue);
+                result = inputValue + " is commissioned";
+            }
+            else
+            {
+                result = inputValue + " not in fleet";
+            }
+            JOptionPane.showMessageDialog(myFrame,result);    
+        }
+    }
     
     private class ListFleetHandler implements ActionListener
     {
@@ -91,7 +175,18 @@ public class GameGUI
             
         }
     }
-
+    
+    private class ListSquadronHandler implements ActionListener
+    {
+        public void actionPerformed(ActionEvent e) 
+        { 
+            listing.setVisible(true);
+            String xx = gp.getSquadron();
+            listing.setText(xx);
+            
+        }
+    }
+    
     
     private class ClearHandler implements ActionListener
     {
@@ -109,7 +204,7 @@ public class GameGUI
         public void actionPerformed(ActionEvent e) 
         { 
             String result = "";
-            String inputValue = JOptionPane.showInputDialog("Ship code ?: ");
+            String inputValue = JOptionPane.showInputDialog("Enter Ship name: ");
             
             if(gp.isInSquadron(inputValue)) 
             {
@@ -133,6 +228,10 @@ public class GameGUI
             clearBtn.setVisible(false);
         }
     }
-    
+    public static void main(String[] args)
+    {
+        GameGUI xxx = new GameGUI();
+        xxx.makeFrame();
+    }
 }
    
