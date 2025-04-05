@@ -1,6 +1,5 @@
 package wars;
 
-import java.io.*;
 import java.util.*;
 /**
  * Task 2 - provide command line interface
@@ -65,45 +64,33 @@ public class GameUI
                 System.out.println("Ship " + shipName + " has been restored to active state");
             }
             else if (choice == 7)
-            {
-                System.out.println("Enter ship name to decommission:");
-                myIn.nextLine(); // consume newline
-                String shipName = myIn.nextLine();
-                
-                // Check if ship exists in squadron
-                if (!myBattles.isInSquadron(shipName)) {
-                    System.out.println("Ship not found in squadron");
-                    continue;
-                }
-                
-                // Get ship details to check its state
-                String shipDetails = myBattles.getShipDetails(shipName);
-                if (shipDetails.contains("State:SUNK")) {
-                    System.out.println("Cannot decommission a sunk ship");
-                    continue;
-                }
-                
-                // Try to decommission
-                if (myBattles.decommissionShip(shipName)) {
-                    System.out.println("Ship successfully decommissioned");
-                }
+
+            { // decommission ship
+                //write your code here
+                System.out.println("Enter Ship name");
+                myIn.nextLine();
+                String ref = (myIn.nextLine()).trim();
+                System.out.println(myBattles.decommissionShip(ref));
+
+
+
             }
             else if (choice==8)
             {
                 System.out.println(myBattles.toString());
             }
-//            else if (choice == 9) // Task 7 only
-//            {
-//                System.out.println("Write to file");
-//                myBattles.saveGame("olenka.dat");
-//            }
-//            else if (choice == 10) // Task 7 only
-//            {
-//                System.out.println("Recommission from file");
-//                SeaBattles myBattles2=null;
-//                myBattles2 = myBattles.loadGame("olenka.dat");
-//                System.out.println(myBattles2.toString());               
-//            }  
+            else if (choice == 9) // Task 7 only
+            {
+                System.out.println("Write to file");
+                myBattles.saveGame("olenka.dat");
+            }
+            else if (choice == 10) // Task 7 only
+            {
+                System.out.println("Recommission from file");
+                SeaBattles myBattles2=null;
+                myBattles2 = myBattles.loadGame("olenka.dat");
+                System.out.println(myBattles2.toString());               
+            }  
         }
         System.out.println("Thank-you");
     }

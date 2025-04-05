@@ -60,17 +60,9 @@ public class SeaBattles implements BATHS
      **/
     public String toString()
     {
-        String okDef;
-        if (isDefeated())
-        {
-            okDef = "Defeated";}
-        else
-        {
-            okDef = "Is OK";}
-
         return "Admiral: " + admiral + "\n" +
                 "War Chest: " + warChest + "\n" +
-                "Ok/Deafeated: " + okDef + "\n" +
+                "Defeated: " + isDefeated() + "\n" +
                 "Squadron: " + getSquadron() + "\n" +
                 "Reserve Fleet: " + getReserveFleet() + "\n" +
                 "Sunk Ships: " + getSunkShips() + "\n" +
@@ -87,7 +79,6 @@ public class SeaBattles implements BATHS
     {
         return warChest <= 0 && getSquadron().equals("No ships");
     }
-
     
     /** returns the amount of money in the War Chest
      * @returns the amount of money in the War Chest
@@ -116,14 +107,11 @@ public class SeaBattles implements BATHS
      **/
     public String getSquadron()
     {
+        //assumes squadron is a Hashmap
         if (squadron.isEmpty()) {
             return "No ships commissioned";
         } else {
-            StringBuilder squadronString = new StringBuilder();
-            for (Ship ship : squadron.values()) {
-                squadronString.append(ship.toString()).append("\n");
-            }
-            return squadronString.toString();
+            return squadron.values().toString();
         }
     }
     
@@ -132,8 +120,8 @@ public class SeaBattles implements BATHS
      **/
     public String getSunkShips()
     {
+       // outputs string of all ships with sunk enum
         StringBuilder sunkShips = new StringBuilder();
-        // Check all ships in the game
         for (Ship ship : ships.values()) {
             if (ship.getShipState() == ShipState.SUNK) {
                 sunkShips.append(ship.toString()).append("\n");
@@ -224,18 +212,23 @@ public class SeaBattles implements BATHS
      **/
     public boolean decommissionShip(String nme)
     {
-        if (!isInSquadron(nme)) {
+        Ship ship = ships.get(nme);
+        // if ship is sunk
+        if (ship == null) {
             return false;
+        } else if (ship.getShipState() == ShipState.SUNK) {
+            return false;
+        } else if (isInSquadron(nme) == true)
+        {
+            warChest += (ship.getCommissionFee() / 2);
+            reserveFleet.put(nme, ship);
+            squadron.remove(nme, ship);
+            return true;
         }
-        
-        Ship ship = squadron.get(nme);
-        double newWarChest = warChest;
-        newWarChest += (ship.getCommissionFee() / 2);
-        warChest = newWarChest;
-        reserveFleet.put(nme, ship);
-        squadron.remove(nme);
-        ship.setShipState(ShipState.RESERVE);
-        return true;
+        else
+        {
+            return false;
+            }
     }
     
   
@@ -244,9 +237,17 @@ public class SeaBattles implements BATHS
      */
     public void restoreShip(String ref)
     {
-        Ship ship = squadron.get(ref);
-        if (ship != null && ship.getShipState() != ShipState.SUNK) {
+        Ship ship = ships.get(ref);
+        // if ship is sunk ignore
+        if (ship == null) {
+            return;
+        } else if (ship.getShipState() == ShipState.RESTING) {
+            // restore ship to active
             ship.setShipState(ShipState.ACTIVE);
+            // add ship to squadron
+            squadron.put(ref, ship);
+            // remove ship from reserve fleet
+            reserveFleet.remove(ref);
         }
     }
     
@@ -284,38 +285,26 @@ public class SeaBattles implements BATHS
             return "No such encounter";
         }
         int ebattleskill = encounter.getBattleSkill();
-        
-        // First check if any ship can fight this encounter type
-        boolean canAnyShipFight = false;
+        for (Ship ship : squadron.values()) { // iterate through squadron
+            if (ship.canFightEncounter(encounter.getEncounterType())) { // if ship can fight encounter
+                if (ship.getBattleSkill() >= ebattleskill) { // if ship battle skill is greater than or equal to encounter battle skill
+                    handleEncounter(ship, encounter, 0);
+                    return "Encounter won by " + ship.getName() + ". War Chest: " + warChest; }
+                }         
+        }
+        if (warChest < getCheapestReserveShip()) { // if war chest is less than cheapest reserve ship
+            handleEncounter(null, encounter, 3);
+            return "You have been defeated. War Chest: " + warChest;
+        }
+        // pick first ship in squadron to fight encounter
         for (Ship ship : squadron.values()) {
             if (ship.canFightEncounter(encounter.getEncounterType())) {
-                canAnyShipFight = true;
-                if (ship.getBattleSkill() >= ebattleskill) {
-                    handleEncounter(ship, encounter, 0);
-                    return "Encounter won by " + ship.getName() + ". War Chest: " + warChest;
-                }
+                handleEncounter(ship, encounter, 2);
+                return "Encounter lost on battle skill and " + ship.getName() + " sunk. War Chest: " + warChest;
             }
         }
-        
-        if (!canAnyShipFight) {
-            handleEncounter(null, encounter, 1);
-            return "Encounter lost as no suitable ship available. War Chest: " + warChest;
-        }
-        
-        if (warChest < getCheapestReserveShip()) {
-            handleEncounter(null, encounter, 3);
-            return "Encounter lost as no suitable ship available. War Chest: " + warChest;
-        }
-        
-        Ship highestBattleSkillShip = getHighestBattleSkillShip();
-        if (highestBattleSkillShip == null || highestBattleSkillShip.getBattleSkill() < ebattleskill) {
-            handleEncounter(highestBattleSkillShip, encounter, 2);
-            return "Encounter lost on battle skill. War Chest: " + warChest;
-        }
-        else {
-            handleEncounter(null, encounter, 1);
-            return "Encounter is lost and you lose your job. War Chest: " + warChest;
-        }
+        handleEncounter(null, encounter, 1);
+        return "Encounter lost as no ship available. War Chest: " + warChest;
     }
 
     public void handleEncounter(Ship ship, Encounter encounter, int result) {
@@ -323,6 +312,9 @@ public class SeaBattles implements BATHS
             case 0:
                 warChest += encounter.getPrize();
                 ship.setShipState(ShipState.RESTING);
+                // remove ship from squadron
+                squadron.remove(ship.getName());
+                // add ship to reserve fleet
                 break;
             case 1:
                 warChest -= encounter.getPrize();
@@ -380,7 +372,6 @@ public class SeaBattles implements BATHS
 
        addToReserveFleet();
      }
-
 
     private void addToReserveFleet() {
        for (String shipName : ships.keySet()) {
@@ -460,25 +451,22 @@ public class SeaBattles implements BATHS
     /** reads data about encounters from a text file and stores in collection of 
      * encounters.Data in the file is editable
      * @param filename name of the file to be read
+     * @throws FileNotFoundException if the file cannot be found
      */
-    public void readEncounters(String filename)
+    public void readEncounters(String filename) throws FileNotFoundException
     { 
-        try {
-            File file = new File(filename);
-            Scanner scanner = new Scanner(file);
+        File file = new File(filename);
+        try (Scanner scanner = new Scanner(file)) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                String[] parts = line.split(" ");
-                int encounterNo = Integer.parseInt(parts[0]);
-                EncounterType encounterType = EncounterType.valueOf(parts[1]);
-                String loc = parts[2];
-                int battleSkill = Integer.parseInt(parts[3]);
-                int prize = Integer.parseInt(parts[4]);
-                Encounter encounter = new Encounter(encounterNo, encounterType, loc, battleSkill, prize);
-                encounters.put(encounterNo, encounter);
+                String[] parts = line.split(",");
+                EncounterType encounterType = EncounterType.valueOf(parts[0]); 
+                String loc = parts[1];
+                int battleSkill = Integer.parseInt(parts[2]);
+                int prize = Integer.parseInt(parts[3]);
+                Encounter encounter = new Encounter(encounters.size() + 1, encounterType, loc, battleSkill, prize);
+                encounters.put(encounters.size() + 1, encounter);
             }
-        } catch (FileNotFoundException e) {
-            System.out.println("File not found");
         }
     }   
  
@@ -507,6 +495,7 @@ public class SeaBattles implements BATHS
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fname))) {
             game = (SeaBattles) ois.readObject();
         } catch (IOException | ClassNotFoundException e) { // if file not found or class not found
+            System.out.println("Debug: Error loading game: " + e.getMessage());
             return null; 
         }
         return game;
@@ -514,6 +503,4 @@ public class SeaBattles implements BATHS
     
  
 }
-
-
 
