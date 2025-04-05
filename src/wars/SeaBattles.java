@@ -451,25 +451,22 @@ public class SeaBattles implements BATHS
     /** reads data about encounters from a text file and stores in collection of 
      * encounters.Data in the file is editable
      * @param filename name of the file to be read
+     * @throws FileNotFoundException if the file cannot be found
      */
-    public void readEncounters(String filename)
+    public void readEncounters(String filename) throws FileNotFoundException
     { 
-        try {
-            File file = new File(filename);
-            Scanner scanner = new Scanner(file);
+        File file = new File(filename);
+        try (Scanner scanner = new Scanner(file)) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                String[] parts = line.split(" ");
-                int encounterNo = Integer.parseInt(parts[0]);
-                EncounterType encounterType = EncounterType.valueOf(parts[1]);
-                String loc = parts[2];
-                int battleSkill = Integer.parseInt(parts[3]);
-                int prize = Integer.parseInt(parts[4]);
-                Encounter encounter = new Encounter(encounterNo, encounterType, loc, battleSkill, prize);
-                encounters.put(encounterNo, encounter);
+                String[] parts = line.split(",");
+                EncounterType encounterType = EncounterType.valueOf(parts[0]); 
+                String loc = parts[1];
+                int battleSkill = Integer.parseInt(parts[2]);
+                int prize = Integer.parseInt(parts[3]);
+                Encounter encounter = new Encounter(encounters.size() + 1, encounterType, loc, battleSkill, prize);
+                encounters.put(encounters.size() + 1, encounter);
             }
-        } catch (FileNotFoundException e) {
-            System.out.println("File not found");
         }
     }   
  
