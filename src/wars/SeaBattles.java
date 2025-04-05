@@ -498,6 +498,7 @@ public class SeaBattles implements BATHS
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fname))) {
             game = (SeaBattles) ois.readObject();
         } catch (IOException | ClassNotFoundException e) { // if file not found or class not found
+            System.out.println("Debug: Error loading game: " + e.getMessage());
             return null; 
         }
         return game;

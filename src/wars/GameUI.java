@@ -1,6 +1,5 @@
 package wars;
 
-import java.io.*;
 import java.util.*;
 /**
  * Task 2 - provide command line interface
@@ -60,27 +59,30 @@ public class GameUI
 
             }
             else if (choice == 7)
-            {
+            { // decommission ship
                 //write your code here
-
+                System.out.println("Enter Ship name");
+                myIn.nextLine();
+                String ref = (myIn.nextLine()).trim();
+                System.out.println(myBattles.decommissionShip(ref));
 
             }
             else if (choice==8)
             {
                 System.out.println(myBattles.toString());
             }
-//            else if (choice == 9) // Task 7 only
-//            {
-//                System.out.println("Write to file");
-//                myBattles.saveGame("olenka.dat");
-//            }
-//            else if (choice == 10) // Task 7 only
-//            {
-//                System.out.println("Recommission from file");
-//                SeaBattles myBattles2=null;
-//                myBattles2 = myBattles.loadGame("olenka.dat");
-//                System.out.println(myBattles2.toString());               
-//            }  
+            else if (choice == 9) // Task 7 only
+            {
+                System.out.println("Write to file");
+                myBattles.saveGame("olenka.dat");
+            }
+            else if (choice == 10) // Task 7 only
+            {
+                System.out.println("Recommission from file");
+                SeaBattles myBattles2=null;
+                myBattles2 = myBattles.loadGame("olenka.dat");
+                System.out.println(myBattles2.toString());               
+            }  
         }
         System.out.println("Thank-you");
     }
