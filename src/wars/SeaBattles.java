@@ -326,7 +326,7 @@ public class SeaBattles implements BATHS
                 break;
             case 3:
                 warChest -= encounter.getPrize();
-                warChest = -1;
+                //warChest -=1;
                 break;
         }   
     }
