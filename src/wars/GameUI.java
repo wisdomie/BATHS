@@ -17,7 +17,7 @@ public class GameUI
         int choice;
         System.out.println("Enter admiral's name");
         String name = myIn.nextLine();
-        myBattles = new SeaBattles(name); // create
+        myBattles = new SeaBattles(name, "encountersAM.txt"); // create with encounters file
         
         choice = 100;
         while (choice != 0 )
@@ -52,13 +52,13 @@ public class GameUI
                 System.out.println(myBattles.getAllEncounters());
                 System.out.println("Enter encounter number to fight:");
                 int encNo = myIn.nextInt();
-                myIn.nextLine(); // consume newline
+                myIn.nextLine(); 
                 System.out.println(myBattles.fightEncounter(encNo));
             }
             else if (choice ==6)
             {
                 System.out.println("Enter ship name to restore:");
-                myIn.nextLine(); // consume newline
+                myIn.nextLine(); 
                 String shipName = myIn.nextLine();
                 String shipDetails = myBattles.getShipDetails(shipName);
                 myBattles.restoreShip(shipName);
