@@ -2,6 +2,8 @@
 
 Team Management can be found here:
 [![Trello](https://img.shields.io/badge/Trello-0052CC?logo=trello&logoColor=fff)](https://trello.com/b/bBJzBg87/bathst27)
+https://docs.google.com/document/d/1ICkh19IsnZaz6h0frP9fzMHhNay1qkIE5FD2xja4z1w/edit?usp=sharing
+
 
 A Java-based naval strategy game set during the Napoleonic Wars. Command your squadron, manage resources, and conquer encounters to grow your war chest. Developed as part of **5COM2007 coursework** at the University of Hertfordshire.
 
