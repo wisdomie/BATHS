@@ -306,6 +306,13 @@ public class SeaBattles implements BATHS
         return handleEncounter(null, encounter, 1);
     }
 
+    /**
+     * Handles the outcome of an encounter.
+     * @param ship The ship involved in the encounter
+     * @param encounter The encounter details
+     * @param result The result code of the encounter
+     * @return A string describing the outcome of the encounter
+     */
     public String handleEncounter(Ship ship, Encounter encounter, int result) {
         switch (result) {
             case 0:
@@ -353,6 +360,11 @@ public class SeaBattles implements BATHS
         return encounters.values().toString();
     }
     
+    /**
+     * Checks if the admiral would be defeated after an encounter.
+     * @param encNo The number of the encounter, which is needed for the prize calculation.
+     * @return true if the admiral would be defeated, false otherwise
+     */
     public boolean wouldBeDefeated(int encNo) {
         double newWarChest = warChest - encounters.get(encNo).getPrize();
         return newWarChest <= 0 && getSquadron().equals("No ships commissioned");
@@ -381,6 +393,9 @@ public class SeaBattles implements BATHS
        addToReserveFleet();
      }
 
+    /**
+     * Adds ships to the reserve fleet.
+     */
     private void addToReserveFleet() {
        for (String shipName : ships.keySet()) {
            Ship ship = ships.get(shipName);
@@ -389,7 +404,10 @@ public class SeaBattles implements BATHS
            }
        }
     }
-     
+    
+    /**
+     * Sets up the encounters for the game.
+     */
     private void setupEncounters()
     {
         // (encounterNo, encounterType, location, battleSkill, prize)
@@ -428,6 +446,10 @@ public class SeaBattles implements BATHS
         return squadron.get(nme);
     }
 
+    /**
+     * Returns the cheapest ship in the reserve fleet.
+     * @return The cheapest ship in the reserve fleet
+     */
     public int getCheapestReserveShip() {
         int cheapestShip = Integer.MAX_VALUE;
         for (Ship ship : reserveFleet.values()) {
@@ -438,6 +460,10 @@ public class SeaBattles implements BATHS
         return cheapestShip;
     }
 
+    /**
+     * Returns the ship with the highest battle skill from the squadron.
+     * @return The ship with the highest battle skill from the squadron
+     */
     public Ship getHighestBattleSkillShip() {
         Ship highestBattleSkillShip = null;
         int maxBattleSkill = -1;

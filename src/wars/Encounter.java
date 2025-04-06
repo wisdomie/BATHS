@@ -7,7 +7,8 @@ package wars;
 import java.io.Serializable;
 
 /**
- *
+ * This class represents an encounter in the game.
+ * It contains information about the encounter number, type, location, battle skill, and prize.
  * @author ShreyPatel
  */
 public class Encounter implements Serializable {
