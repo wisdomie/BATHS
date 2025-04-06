@@ -17,7 +17,8 @@ public class SeaBattles implements BATHS
     private HashMap<String, Ship> reserveFleet = new HashMap<>();
     private HashMap<String, Ship> squadron = new HashMap<>();
     private HashMap<String, Ship> ships = new HashMap<>();
-    public SeaBattles() {}
+    public SeaBattles() {
+    }
     private String admiral;
     private double warChest;
 
@@ -45,11 +46,8 @@ public class SeaBattles implements BATHS
         this.warChest = 1000;
         setupShips();
         setupEncounters();
-        try {
-            readEncounters("encountersAM.txt");
-        } catch (FileNotFoundException e) {
-            System.out.println("Encounters file not found");
-        }
+        // uncomment for testing Task 
+        // readEncounters(filename);
     }
     
     
@@ -411,16 +409,16 @@ public class SeaBattles implements BATHS
     private void setupEncounters()
     {
         // (encounterNo, encounterType, location, battleSkill, prize)
-        // encounters.put(1, new Encounter(1, EncounterType.BATTLE, "Trafalgar", 3, 300));        
-        // encounters.put(2, new Encounter(2, EncounterType.SKIRMISH, "Belle Isle", 3, 120));        
-        // encounters.put(3, new Encounter(3, EncounterType.BLOCKADE, "Brest", 3, 150));        
-        // encounters.put(4, new Encounter(4, EncounterType.BATTLE, "St Malo", 9, 200));        
-        // encounters.put(5, new Encounter(5, EncounterType.BLOCKADE, "Dieppe", 7, 90));        
-        // encounters.put(6, new Encounter(6, EncounterType.SKIRMISH, "Jersey", 8, 45));        
-        // encounters.put(7, new Encounter(7, EncounterType.BLOCKADE, "Nantes", 6, 130));        
-        // encounters.put(8, new Encounter(8, EncounterType.BATTLE, "Finisterre", 4, 100));        
-        // encounters.put(9, new Encounter(9, EncounterType.SKIRMISH, "Biscay", 5, 200));        
-        // encounters.put(10, new Encounter(10, EncounterType.BATTLE, "Cadiz", 1, 250));
+        encounters.put(1, new Encounter(1, EncounterType.BATTLE, "Trafalgar", 3, 300));        
+        encounters.put(2, new Encounter(2, EncounterType.SKIRMISH, "Belle Isle", 3, 120));        
+        encounters.put(3, new Encounter(3, EncounterType.BLOCKADE, "Brest", 3, 150));        
+        encounters.put(4, new Encounter(4, EncounterType.BATTLE, "St Malo", 9, 200));        
+        encounters.put(5, new Encounter(5, EncounterType.BLOCKADE, "Dieppe", 7, 90));        
+        encounters.put(6, new Encounter(6, EncounterType.SKIRMISH, "Jersey", 8, 45));        
+        encounters.put(7, new Encounter(7, EncounterType.BLOCKADE, "Nantes", 6, 130));        
+        encounters.put(8, new Encounter(8, EncounterType.BATTLE, "Finisterre", 4, 100));        
+        encounters.put(9, new Encounter(9, EncounterType.SKIRMISH, "Biscay", 5, 200));        
+        encounters.put(10, new Encounter(10, EncounterType.BATTLE, "Cadiz", 1, 250));
 
     }
     
@@ -494,15 +492,12 @@ public class SeaBattles implements BATHS
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
                 String[] parts = line.split(",");
-                // Convert to uppercase to match enum values
-                EncounterType encounterType = EncounterType.valueOf(parts[0].toUpperCase()); 
+                EncounterType encounterType = EncounterType.valueOf(parts[0]); 
                 String loc = parts[1];
                 int battleSkill = Integer.parseInt(parts[2]);
                 int prize = Integer.parseInt(parts[3]);
-                int nextId = encounters.size() + 1;
-                Encounter encounter = new Encounter(nextId, encounterType, loc, battleSkill, prize);
-                encounters.put(nextId, encounter);
-                // System.out.println("Debug: Added encounter " + nextId + ": " + encounter);
+                Encounter encounter = new Encounter(encounters.size() + 1, encounterType, loc, battleSkill, prize);
+                encounters.put(encounters.size() + 1, encounter);
             }
         }
     }   
