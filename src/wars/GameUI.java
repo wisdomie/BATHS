@@ -60,8 +60,14 @@ public class GameUI
                 System.out.println("Enter ship name to restore:");
                 myIn.nextLine(); // consume newline
                 String shipName = myIn.nextLine();
+                String shipDetails = myBattles.getShipDetails(shipName);
                 myBattles.restoreShip(shipName);
-                System.out.println("Ship " + shipName + " has been restored to active state");
+                if (shipDetails.contains("RESTING") && myBattles.isInSquadron(shipName)) {
+                    System.out.println("Ship " + shipName + " has been restored to active state");
+                }
+                else {
+                    System.out.println("Ship " + shipName + " is not in the squadron or is not resting");
+                }
             }
             else if (choice == 7)
 

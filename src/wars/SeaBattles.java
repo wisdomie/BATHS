@@ -46,8 +46,8 @@ public class SeaBattles implements BATHS
         this.warChest = 1000;
         setupShips();
         setupEncounters();
-        // uncomment for testing Task 
-        // readEncounters(filename);
+        // uncomment for testing Task 3
+        //readEncounters("enountersAM.txt");
     }
     
     
@@ -181,7 +181,7 @@ public class SeaBattles implements BATHS
         if (ship == null) {
             return "Not available";
         }
-        
+
         // check if we can afford it
         double newWarChest = warChest;
         if (newWarChest >= ship.getCommissionFee()) {
@@ -322,7 +322,7 @@ public class SeaBattles implements BATHS
             case 2:
                 warChest -= encounter.getPrize();
                 ship.setShipState(ShipState.SUNK);
-                squadron.remove(ship.getName());
+                //squadron.remove(ship.getName());
                 break;
             case 3:
                 warChest -= encounter.getPrize();
