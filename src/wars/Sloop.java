@@ -5,13 +5,24 @@
 package wars;
 
 /**
- *
+ * A specialized ship class representing a Sloop in the project.
+ * Sloops are smaller ships that cannot fight blockades but are versatile for other encounters.
  * @author dylanbates
  */
 public class Sloop extends Ship{
+    /** Whether the ship has a doctor onboard */
     private boolean hasDoctor;
+    /** The type of ship (always "Sloop") */
     private String shipType;
 
+    /**
+     * Creates a new Sloop with specified attributes.
+     * @param name Ship's name
+     * @param captain Captain's name
+     * @param battleSkill Battle skill rating
+     * @param commissionFee Fee for commissioning the ship
+     * @param hasDoctor Whether the ship has a doctor onboard
+     */
     public Sloop(String name, String captain, int battleSkill, int commissionFee, boolean hasDoctor) {
         super(name, captain, battleSkill);
         this.commissionFee = commissionFee;
@@ -23,6 +34,9 @@ public class Sloop extends Ship{
         return commissionFee;
     }   
 
+    /**
+     * @return Whether the ship has a doctor onboard
+     */
     public boolean hasDoctor() {
         return hasDoctor;
     }

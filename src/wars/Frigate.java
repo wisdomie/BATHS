@@ -5,15 +5,27 @@
 package wars;
 
 /**
- *
+ * A specialized ship class representing a Frigate in the project.
+ * Frigates are medium-sized warships that can carry cannons and may have a pinnace.
+ * Their commission fee is calculated based on the number of cannons.
  * @author Shrey Patel
  */
-
 class Frigate extends Ship {
+    /** The number of cannons the frigate carries */
     private int cannons;
+    /** Whether the frigate has a pinnace (small boat) */
     private boolean hasPinnace; 
+    /** The type of ship (always "Frigate") */
     private String shipType;
 
+    /**
+     * Creates a new Frigate with specified attributes.
+     * @param name Ship's name
+     * @param captain Captain's name
+     * @param battleSkill Battle skill rating
+     * @param cannons Number of cannons the frigate carries
+     * @param hasPinnace Whether the frigate has a pinnace
+     */
     public Frigate(String name, String captain, int battleSkill, int cannons, boolean hasPinnace) {
         super(name, captain, battleSkill);
         this.cannons = cannons;
@@ -22,19 +34,33 @@ class Frigate extends Ship {
         calculateCommissionFee();
     }
 
+    /**
+     * @return The number of cannons the frigate carries
+     */
     public int getCannons() {
         return cannons;
     }
 
+    /**
+     * @return Whether the frigate has a pinnace
+     */
     public boolean hasPinnace() {
         return hasPinnace;
     }
 
+    /**
+     * Sets the number of cannons for the frigate.
+     * @param cannons The new number of cannons
+     */
     public void setCannons(int cannons) {
         this.cannons = cannons;
     }
     
 
+    /**
+     * Calculates the commission fee based on the number of cannons.
+     * The fee is set to 10 times the number of cannons.
+     */
     public void calculateCommissionFee() {
         setCommissionFee(cannons * 10);
     }

@@ -11,7 +11,20 @@ public class GameUI
 {
     private BATHS myBattles ;
     private Scanner myIn = new Scanner(System.in);
-
+    /** This class provides a command-line interface for the Sea Battles game.
+     * It allows players to interact with the game by entering commands through
+     * the console to perform various actions such as:
+     * <ul>
+     *   <li>Viewing the reserve fleet of ships</li>
+     *   <li>Viewing the active squadron</li>
+     *   <li>Getting details about specific ships</li>
+     *   <li>Commissioning ships into active service</li>
+     *   <li>Engaging in encounters/battles</li>
+     *   <li>Restoring damaged ships</li>
+     * </ul>
+     * The UI maintains a reference to the core game logic through a SeaBattles instance
+     * and handles all user input/output through a Scanner.
+     */
     public void doMain()
     {
         int choice;

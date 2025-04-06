@@ -27,7 +27,9 @@ public class GameGUI
     private JButton viewState = new JButton("View State");
     private JButton fight = new JButton("Fight");
     
-    
+    /**
+     * Constructor for the GameGUI class.
+     */
     public GameGUI()
     {
         for (String shipName: gp.getReserveFleet().split("\n")){
@@ -141,6 +143,9 @@ public class GameGUI
         
     }
 
+    /**
+     * Handles the view ship action.
+     */
     private class ViewShipHandler implements ActionListener
     {
         public void actionPerformed(ActionEvent e) 
@@ -154,6 +159,9 @@ public class GameGUI
         }
     }
 
+    /**
+     * Handles the commission ship action.
+     */
     private class CommissionHandler implements ActionListener
     {
         public void actionPerformed(ActionEvent e) 
@@ -191,7 +199,10 @@ public class GameGUI
             JOptionPane.showMessageDialog(myFrame,result);
         }
     }
-    
+
+    /**
+     * Handles the list fleet action.
+     */
     private class ListFleetHandler implements ActionListener
     {
         public void actionPerformed(ActionEvent e) 
@@ -202,7 +213,10 @@ public class GameGUI
             
         }
     }
-    
+
+    /**
+     * Handles the list squadron action.
+     */
     private class ListSquadronHandler implements ActionListener
     {
         public void actionPerformed(ActionEvent e) 
@@ -214,7 +228,9 @@ public class GameGUI
         }
     }
     
-    
+    /**
+     * Handles the clear button action.
+     */
     private class ClearHandler implements ActionListener
     {
         public void actionPerformed(ActionEvent e) 
@@ -225,7 +241,9 @@ public class GameGUI
     }
 
 
-    
+    /**
+     * Handles the decommission ship action.
+     */
     private class DecommissionHandler implements ActionListener
     {
         public void actionPerformed(ActionEvent e) 
@@ -246,7 +264,9 @@ public class GameGUI
         }
     }
     
-   
+    /**
+     * Handles the clear button action.
+     */
     private class ClearButtonHandler implements ActionListener
     {
         public void actionPerformed(ActionEvent e) 

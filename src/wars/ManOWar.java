@@ -4,7 +4,9 @@
  */
 package wars;
 /**
- *
+ * A specialized ship class representing a ManOWar in the project.
+ * ManOWars are large warships with multiple cannon decks and marines.
+ * They cannot participate in skirmishes but are effective in other encounters.
  * @author reemabuabbas
  */
 public class ManOWar extends Ship{
@@ -20,25 +22,29 @@ public class ManOWar extends Ship{
         calculateCommissionFee();
     }
 
+    /**
+     * @return The number of cannon decks on the ship
+     */
     public int getCannonDecks() {
         return cannonDecks;
     }
 
+    /**
+     * @return The number of marines onboard
+     */
     public int getNoMarines() {
         return marines;
-
     }     
 
     @Override
     public boolean canFightEncounter(EncounterType encounter) {
-        if(encounter == EncounterType.SKIRMISH){
-             return false;
-        }
-        else{
-            return true;
-        }
+        return !(encounter == EncounterType.SKIRMISH);
     }
 
+    /**
+     * Calculates the commission fee based on the number of cannon decks.
+     * Fee is 300 for 2 decks, 500 for 3 decks.
+     */
     public void calculateCommissionFee() {
         if (cannonDecks == 2) {
             setCommissionFee(300);
