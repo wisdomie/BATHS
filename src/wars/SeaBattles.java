@@ -13,12 +13,10 @@ import java.util.*;
 public class SeaBattles implements BATHS 
 {
     // may have one HashMap and select on stat
+    private HashMap<String, Ship> squadron = new LinkedHashMap<>();
+    private HashMap<String, Ship> ships = new LinkedHashMap<>();
     private HashMap<Integer, Encounter> encounters = new HashMap<>();
     private HashMap<String, Ship> reserveFleet = new HashMap<>();
-    private HashMap<String, Ship> squadron = new HashMap<>();
-    private HashMap<String, Ship> ships = new HashMap<>();
-    public SeaBattles() {
-    }
     private String admiral;
     private double warChest;
 
@@ -32,7 +30,12 @@ public class SeaBattles implements BATHS
         this.admiral = adm;
         this.warChest = 1000;
         setupShips();
-        setupEncounters();
+        try {
+            readEncounters("encountersAM.txt");
+        } catch (FileNotFoundException e) {
+            System.out.println("Debug: Encounters file not found");
+        }
+        // setupEncounters();
     }
     
     /** Constructor requires the name of the admiral and the
@@ -492,16 +495,42 @@ public class SeaBattles implements BATHS
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
                 String[] parts = line.split(",");
-                EncounterType encounterType = EncounterType.valueOf(parts[0]); 
-                String loc = parts[1];
+                EncounterType encounterType = textToEncounterType(parts[0]); 
+                String loc = formatLocationName(parts[1]);
                 int battleSkill = Integer.parseInt(parts[2]);
                 int prize = Integer.parseInt(parts[3]);
-                Encounter encounter = new Encounter(encounters.size() + 1, encounterType, loc, battleSkill, prize);
-                encounters.put(encounters.size() + 1, encounter);
+                encounters.put(encounters.size() + 1, new Encounter(encounters.size() + 1, encounterType, loc, battleSkill, prize));
             }
         }
     }   
  
+    /**
+     * Converts a string to an encounter type.
+     * @param text The string to convert
+     * @return The encounter type
+     */
+    public EncounterType textToEncounterType(String text) {
+        switch (text) {
+            case "Battle":
+                return EncounterType.BATTLE;
+            case "Skirmish":
+                return EncounterType.SKIRMISH;
+            case "Blockade":
+                return EncounterType.BLOCKADE;
+            default:
+                return null;
+        }
+    }
+
+    /**
+     * Formats a location name by adding spaces before capital letters.
+     * @param text The location name to format
+     * @return The formatted location name
+     */
+    public String formatLocationName(String text) {
+        return text.replaceAll("([A-Z])", " $1").trim();
+    }
+
     
     // ***************   file write/read  *********************
     /** Writes whole game to the specified file
