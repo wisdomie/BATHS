@@ -8,10 +8,8 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
-
-
 /**
- *
+ * Tests for ship-related functionality in the BATHS game
  * @author aam
  */
 public class T3ShipsTest {
@@ -37,7 +35,6 @@ public class T3ShipsTest {
     public void tearDown() {
     }
 
-     
     //a local method to check a String for contents - not a test as no @test
     private boolean containsText(String text, String[] str) {
         boolean result = true;
@@ -109,7 +106,7 @@ public class T3ShipsTest {
         boolean actual = containsText(result,xx );
         assertTrue(actual);
     }
-
+ 
     @Test
     public void ShipInReserveBeastDisplayed() {
         String result = game.getReserveFleet();
@@ -120,6 +117,69 @@ public class T3ShipsTest {
     
     //Why were those chosen? You can add more but is it worth it ?
 
-         
+    // New tests below
+    @Test
+    public void commissionValidShip() {
+        String result = game.commissionShip("Victory");
+        assertTrue(result.contains("commissioned"));
+        assertTrue(game.isInSquadron("Victory"));
+    }
 
+    @Test
+    public void commissionInvalidShip() {
+        String result = game.commissionShip("NonExistentShip");
+        assertTrue(result.contains("Not found"));
+        assertFalse(game.isInSquadron("NonExistentShip"));
+    }
+
+    @Test
+    public void decommissionShip() {
+        game.commissionShip("Victory");
+        boolean result = game.decommissionShip("Victory");
+        assertTrue(result);
+        
+    }
+
+    @Test
+    public void decommissionNonExistentShip() {
+        boolean result = game.decommissionShip("NonExistentShip");
+        assertFalse(result);
+    }
+
+    @Test
+    public void restoreRestingShip() {
+        game.commissionShip("Victory");
+        game.fightEncounter(1); // Ship should be resting after fight
+        game.restoreShip("Victory");
+        String details = game.getShipDetails("Victory");
+        assertTrue(details.contains("Active"));
+    }
+
+    @Test
+    public void shipStateAfterBattle() {
+        game.commissionShip("Victory");
+        game.fightEncounter(1);
+        String details = game.getShipDetails("Victory");
+        assertTrue(details.contains("Resting"));
+    }
+
+    @Test
+    public void shipStateAfterMultipleBattles() {
+        game.commissionShip("Victory");
+        game.fightEncounter(1);
+        game.restoreShip("Victory");
+        game.fightEncounter(2); // Shouldn't work, as cannot fight.
+        String details = game.getShipDetails("Victory");
+        assertTrue(details.contains("Active"));
+    }
+
+    @Test
+    public void commissionMultipleShips() {
+        String[] ships = {"Victory", "Sophie", "Endeavour"};
+        for (String ship : ships) {
+            String result = game.commissionShip(ship);
+            assertTrue(result.contains("commissioned"));
+            assertTrue(game.isInSquadron(ship));
+        }
+    }
 }

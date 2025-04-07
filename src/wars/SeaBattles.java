@@ -33,7 +33,7 @@ public class SeaBattles implements BATHS
         try {
             readEncounters("encountersAM.txt");
         } catch (FileNotFoundException e) {
-            System.out.println("Debug: Encounters file not found");
+            
         }
         // setupEncounters();
     }
@@ -140,7 +140,7 @@ public class SeaBattles implements BATHS
     public String getAllShips()
     {
         StringBuilder allShips = new StringBuilder();
-        for (Ship ship : reserveFleet.values()) {
+        for (Ship ship : ships.values()) {
             allShips.append(ship.toString()).append("\n");
         }
         for (Ship ship : squadron.values()) {
@@ -155,7 +155,7 @@ public class SeaBattles implements BATHS
      **/
     public String getShipDetails(String nme)
     {
-        Ship ship = reserveFleet.get(nme);
+        Ship ship = ships.get(nme);
         if (ship != null) {
             return ship.toString();
         } else {

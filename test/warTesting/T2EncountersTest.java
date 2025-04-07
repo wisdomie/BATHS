@@ -119,4 +119,60 @@ public class T2EncountersTest {
         assertTrue(actual); 
     }
 
+    @Test
+    public void getSpecificEncounter() {
+        String result = game.getEncounter(1);
+        String[] expected = {"1", "Battle", "Trafalgar", "3", "300"};
+        boolean actual = containsText(result, expected);
+        assertTrue(actual);
+    }
+
+    @Test
+    public void checkEncounterExistence() {
+        assertTrue(game.isEncounter(1));
+        assertTrue(game.isEncounter(2));
+        assertTrue(game.isEncounter(3));
+        assertFalse(game.isEncounter(999)); // non-existent encounter
+    }
+
+    @Test
+    public void fightEncounterWithNoShips() {
+        String result = game.fightEncounter(1);
+        String[] expected = {"no ship"};
+        boolean actual = containsText(result, expected);
+        assertTrue(actual);
+    }
+
+    @Test
+    public void fightEncounterWithShip() {
+        game.commissionShip("Victory");
+        String result = game.fightEncounter(1);
+        String[] expected = {"won", "Victory"};
+        boolean actual = containsText(result, expected);
+        assertTrue(actual);
+    }
+
+    @Test
+    public void fightInvalidEncounter() {
+        String result = game.fightEncounter(999);
+        assertTrue(result.contains("No such encounter"));
+    }
+
+    @Test
+    public void encounterAffectsWarChest() {
+        double initialChest = game.getWarChest();
+        game.fightEncounter(1); // Should deduct prize money
+        double finalChest = game.getWarChest();
+        assertTrue(finalChest < initialChest);
+    }
+
+    @Test
+    public void encounterTypesComplete() {
+        String allEncounters = game.getAllEncounters();
+        String[] types = {"Battle", "Skirmish", "Blockade"};
+        for (String type : types) {
+            assertTrue(allEncounters.contains(type));
+        }
+    }
+
 }

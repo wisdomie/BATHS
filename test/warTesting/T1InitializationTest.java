@@ -86,4 +86,39 @@ public class T1InitializationTest {
         }
         assertTrue(result);
     }
+
+    // new tests
+
+
+
+
+    
+    @Test
+    public void constructorWithFilename() {
+        BATHS gameWithFile = new SeaBattles("Olek", "encountersAM.txt");
+        String result = gameWithFile.toString();
+        String[] expected = {"Olek", "1000", "Is OK", "No ships"};
+        boolean actual = containsText(result, expected);
+        assertTrue(actual);
+    }
+
+    @Test
+    public void initialReserveFleetNotEmpty() {
+        String reserveFleet = game.getReserveFleet();
+        assertNotNull(reserveFleet);
+        assertFalse(reserveFleet.isEmpty());
+    }
+
+    @Test
+    public void initialEncountersAvailable() {
+        String allEncounters = game.getAllEncounters();
+        assertNotNull(allEncounters);
+        assertFalse(allEncounters.isEmpty());
+    }
+
+    @Test
+    public void admiralNameStoredCorrectly() {
+        String result = game.toString();
+        assertTrue(result.contains("Olek"));
+    }
 }
