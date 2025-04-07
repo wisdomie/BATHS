@@ -203,17 +203,15 @@ public class CustomTests {
         game.saveGame(TEST_SAVE_FILE);
         BATHS loadedGame = game.loadGame(TEST_SAVE_FILE);
         
-        System.out.println(loadedGame.isInSquadron("Victory"));
         assertNotNull(loadedGame);
         assertFalse(loadedGame.isInSquadron("Victory"));
         loadedGame.restoreShip("Victory");
         assertTrue(loadedGame.isInSquadron("Victory"));
     }
 
-    @Test
+    @Test(expected = RuntimeException.class)
     public void loadNonExistentGame() {
-        BATHS loadedGame = game.loadGame("non_existent.ser");
-        assertNull(loadedGame);
+        game.loadGame("non_existent.ser");
     }
 
     @Test

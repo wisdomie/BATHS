@@ -30,12 +30,7 @@ public class SeaBattles implements BATHS
         this.admiral = adm;
         this.warChest = 1000;
         setupShips();
-        try {
-            readEncounters("encountersAM.txt");
-        } catch (FileNotFoundException e) {
-            
-        }
-        // setupEncounters();
+        setupEncounters();
     }
     
     /** Constructor requires the name of the admiral and the
@@ -49,8 +44,11 @@ public class SeaBattles implements BATHS
         this.warChest = 1000;
         setupShips();
         setupEncounters();
-        // uncomment for testing Task 
-        // readEncounters(filename);
+        try {
+            readEncounters(filename);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException("Error reading encounters: " + e.getMessage());
+        }
     }
     
     
@@ -541,7 +539,7 @@ public class SeaBattles implements BATHS
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fname))) {
             oos.writeObject(this);
         } catch (IOException e) {
-            System.out.println("Error saving game: " + e.getMessage());
+            throw new RuntimeException("Error saving game: " + e.getMessage());
         }
     }
     
@@ -556,8 +554,7 @@ public class SeaBattles implements BATHS
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fname))) {
             game = (SeaBattles) ois.readObject();
         } catch (IOException | ClassNotFoundException e) { // if file not found or class not found
-            System.out.println("Debug: Error loading game: " + e.getMessage());
-            return null; 
+            throw new RuntimeException("Error loading game: " + e.getMessage());
         }
         return game;
     } 
