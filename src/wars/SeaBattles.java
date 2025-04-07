@@ -43,7 +43,6 @@ public class SeaBattles implements BATHS
         this.admiral = admir;
         this.warChest = 1000;
         setupShips();
-        setupEncounters();
         try {
             readEncounters(filename);
         } catch (FileNotFoundException e) {

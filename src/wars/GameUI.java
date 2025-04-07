@@ -30,7 +30,7 @@ public class GameUI
         int choice;
         System.out.println("Enter admiral's name");
         String name = myIn.nextLine();
-        myBattles = new SeaBattles(name); // create
+        myBattles = new SeaBattles(name, "encountersAM.txt"); // create
         
         choice = 100;
         while (choice != 0 )
